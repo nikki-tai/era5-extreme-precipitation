@@ -1,0 +1,10 @@
+cartopy==0.26.0
+geopandas==1.2.0
+ipython==9.5.0
+matplotlib==3.10.9
+netCDF4>=1.6
+numpy==2.3.3
+pandas==2.3.2
+pyproj==3.8.0
+shapely==2.1.2
+xarray==2026.9.0
