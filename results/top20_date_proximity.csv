@@ -1,0 +1,13 @@
+season,proximity,selected_daymet_dates,percent
+Winter,Same date,841,40.04761904761905
+Winter,1–3 days away,374,17.80952380952381
+Winter,None within 3 days,885,42.142857142857146
+Spring,Same date,672,32.0
+Spring,1–3 days away,304,14.476190476190476
+Spring,None within 3 days,1124,53.523809523809526
+Summer,Same date,567,27.0
+Summer,1–3 days away,299,14.238095238095237
+Summer,None within 3 days,1234,58.76190476190476
+Fall,Same date,834,39.714285714285715
+Fall,1–3 days away,356,16.952380952380953
+Fall,None within 3 days,910,43.333333333333336

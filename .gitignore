@@ -5,3 +5,7 @@ notebook_source.py
 build_notebook.py
 build_presentation.py
 *.pyc
+.venv/
+.jupyter/
+.cache/
+*.log

@@ -1,0 +1,385 @@
+{
+  "eastern_us": {
+    "sha256": "cf99af04f90c3c8b782557e5b927aa778f65eddfe9c581db22566d7a288f0394",
+    "source_metadata": {
+      "source": "USGS National Map 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service",
+      "service_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+      "service_data_statement": "The USGS 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service is based on multi-resolution USGS DEM sources and provides dynamic functions for visualization. These functions include: Hillshade, Aspect Map, Hillshade Stretched, Multi-directional Hillshade, Slope Map, Elevation Tinted Hillshade, Contour. In addition the OGC Web Map Service (WMS) and Web Coverage Service (WCS) interfaces are enabled. Data available in this map service reflects all 3DEP DEM data published as of November 23, 2026.",
+      "service_credit": "USGS National Map 3D Elevation Program (3DEP). November 24, 2026.",
+      "retrieved_utc": "2026-12-10T15:12:18.522348+00:00",
+      "export_request_parameters": {
+        "f": "json",
+        "bbox": "-11911185.514880272,2273030.926987689,-6679169.447596414,7361866.113051188",
+        "bboxSR": "3857",
+        "imageSR": "3857",
+        "size": "1400,1400",
+        "format": "tiff",
+        "pixelType": "F32",
+        "interpolation": "RSP_BilinearInterpolation",
+        "renderingRule": "{\"rasterFunction\":\"None\"}",
+        "adjustAspectRatio": "false",
+        "noData": "-3.4028234663852886e38",
+        "noDataInterpretation": "esriNoDataMatchAny"
+      },
+      "export_request_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=json&bbox=-11911185.514880272%2C2273030.926987689%2C-6679169.447596414%2C7361866.113051188&bboxSR=3857&imageSR=3857&size=1400%2C1400&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&adjustAspectRatio=false&noData=-3.4028234663852886e38&noDataInterpretation=esriNoDataMatchAny",
+      "export_response": {
+        "href": "https://elevation.nationalmap.gov/arcgis/rest/directories/elevation_output/3DEPElevation_ImageServer/_ags_b762c235_807f_4f4d_842f_52ec81c6889e.tif",
+        "width": 1400,
+        "height": 1400,
+        "extent": {
+          "xmin": -11911185.514880272,
+          "ymin": 2273030.926987689,
+          "xmax": -6679169.447596414,
+          "ymax": 7361866.113051188,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "scale": 0
+      },
+      "returned_tiff_tags": {
+        "256": 1400,
+        "257": 1400,
+        "258": [
+          32
+        ],
+        "274": null,
+        "339": [
+          3
+        ],
+        "33550": [
+          3737.154333774184,
+          3634.882275759642,
+          0.0
+        ],
+        "33922": [
+          0.0,
+          0.0,
+          0.0,
+          -11911185.514880272,
+          7361866.113051188,
+          0.0
+        ],
+        "34735": [
+          1,
+          1,
+          0,
+          16,
+          1024,
+          0,
+          1,
+          1,
+          1025,
+          0,
+          1,
+          1,
+          1026,
+          34737,
+          36,
+          0,
+          2048,
+          0,
+          1,
+          4326,
+          2049,
+          34737,
+          74,
+          36,
+          2050,
+          0,
+          1,
+          6326,
+          2051,
+          0,
+          1,
+          8901,
+          2054,
+          0,
+          1,
+          9102,
+          2055,
+          34736,
+          1,
+          2,
+          2056,
+          0,
+          1,
+          7030,
+          2057,
+          34736,
+          1,
+          0,
+          2059,
+          34736,
+          1,
+          1,
+          2061,
+          34736,
+          1,
+          3,
+          3072,
+          0,
+          1,
+          3857,
+          3073,
+          34737,
+          443,
+          110,
+          3076,
+          0,
+          1,
+          9001
+        ],
+        "34737": "PCS Name = WGS 84 / Pseudo-Mercator|GCS Name = WGS 84|Datum = WGS_1984|Ellipsoid = WGS 84|Primem = Greenwich||ESRI PE String = PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Mercator_Auxiliary_Sphere\"],PARAMETER[\"False_Easting\",0.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",0.0],PARAMETER[\"Standard_Parallel_1\",0.0],PARAMETER[\"Auxiliary_Sphere_Type\",0.0],UNIT[\"Meter\",1.0]]|",
+        "42113": "-3.40282346638529011e+38"
+      },
+      "crs": "EPSG:3857",
+      "elevation_units": "m",
+      "array_dtype": "float32",
+      "shape_rows_columns": [
+        1400,
+        1400
+      ],
+      "extent_order": "xmin,xmax,ymin,ymax",
+      "extent": [
+        -11911185.514880272,
+        -6679169.447596414,
+        2273030.926987689,
+        7361866.113051188
+      ],
+      "requested_extent_lonlat": [
+        -107,
+        -60,
+        20,
+        55
+      ],
+      "pixel_size_projected_m": [
+        3737.154333774184,
+        3634.882275759642
+      ],
+      "orientation": "Row 0 is north; columns increase east. Use imshow(origin='upper').",
+      "orientation_verified_by": "GeoTIFF ModelPixelScale and ModelTiepoint: first cell corner at xmin,ymax",
+      "resampling": "Server-side bilinear interpolation; raw F32 elevation, renderingRule None",
+      "nodata_handling": "TIFF nodata sentinel, non-finite values and omitted zero-offset/zero-byte-count TIFF tiles replaced by NaN; no land infilling",
+      "sparse_tiff_tile_indices_masked": [
+        64,
+        65,
+        74,
+        75,
+        76,
+        85,
+        86,
+        87,
+        95,
+        96,
+        97,
+        98,
+        102,
+        103,
+        106,
+        107,
+        108,
+        109,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "finite_fraction": 0.7030464285714285,
+      "nodata_count": 582029,
+      "elevation_min_max_m": [
+        -155.64016723632812,
+        3947.871337890625
+      ],
+      "elevation_quantiles_m": [
+        0.0,
+        312.7596740722656,
+        2397.2767578125004
+      ],
+      "tiff_sha256": "d58f4f568cb0fff9bb555026e0ee5511bcbecee572b7915eaa340c15d1a8b614",
+      "npz_sha256": "cf99af04f90c3c8b782557e5b927aa778f65eddfe9c581db22566d7a288f0394"
+    }
+  },
+  "mill_brook": {
+    "sha256": "065a0a5f2dda9b802e87c0832a63d46ed9496fd771f7b9a7a1fc4b5d552e6738",
+    "source_metadata": {
+      "source": "USGS National Map 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service",
+      "service_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+      "service_data_statement": "The USGS 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service is based on multi-resolution USGS DEM sources and provides dynamic functions for visualization. These functions include: Hillshade, Aspect Map, Hillshade Stretched, Multi-directional Hillshade, Slope Map, Elevation Tinted Hillshade, Contour. In addition the OGC Web Map Service (WMS) and Web Coverage Service (WCS) interfaces are enabled. Data available in this map service reflects all 3DEP DEM data published as of November 23, 2026.",
+      "service_credit": "USGS National Map 3D Elevation Program (3DEP). November 24, 2026.",
+      "retrieved_utc": "2026-12-10T15:10:30.396126+00:00",
+      "export_request_parameters": {
+        "f": "json",
+        "bbox": "-8339499.652778090,5137042.270165927,-8274934.348117990,5184976.881566254",
+        "bboxSR": "3857",
+        "imageSR": "3857",
+        "size": "1200,850",
+        "format": "tiff",
+        "pixelType": "F32",
+        "interpolation": "RSP_BilinearInterpolation",
+        "renderingRule": "{\"rasterFunction\":\"None\"}",
+        "adjustAspectRatio": "false",
+        "noData": "-3.4028234663852886e38",
+        "noDataInterpretation": "esriNoDataMatchAny"
+      },
+      "export_request_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=json&bbox=-8339499.652778090%2C5137042.270165927%2C-8274934.348117990%2C5184976.881566254&bboxSR=3857&imageSR=3857&size=1200%2C850&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&adjustAspectRatio=false&noData=-3.4028234663852886e38&noDataInterpretation=esriNoDataMatchAny",
+      "export_response": {
+        "href": "https://elevation.nationalmap.gov/arcgis/rest/directories/elevation_output/3DEPElevation_ImageServer/_ags_1d4db5e2_1a39_409b_bb88_d8c0c3f4f71a.tif",
+        "width": 1200,
+        "height": 850,
+        "extent": {
+          "xmin": -8339499.65277809,
+          "ymin": 5137042.270165927,
+          "xmax": -8274934.34811799,
+          "ymax": 5184976.881566254,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "scale": 0
+      },
+      "returned_tiff_tags": {
+        "256": 1200,
+        "257": 850,
+        "258": [
+          32
+        ],
+        "274": null,
+        "339": [
+          3
+        ],
+        "33550": [
+          53.804420550082966,
+          56.3936604709737,
+          0.0
+        ],
+        "33922": [
+          0.0,
+          0.0,
+          0.0,
+          -8339499.65277809,
+          5184976.881566254,
+          0.0
+        ],
+        "34735": [
+          1,
+          1,
+          0,
+          16,
+          1024,
+          0,
+          1,
+          1,
+          1025,
+          0,
+          1,
+          1,
+          1026,
+          34737,
+          36,
+          0,
+          2048,
+          0,
+          1,
+          4326,
+          2049,
+          34737,
+          74,
+          36,
+          2050,
+          0,
+          1,
+          6326,
+          2051,
+          0,
+          1,
+          8901,
+          2054,
+          0,
+          1,
+          9102,
+          2055,
+          34736,
+          1,
+          2,
+          2056,
+          0,
+          1,
+          7030,
+          2057,
+          34736,
+          1,
+          0,
+          2059,
+          34736,
+          1,
+          1,
+          2061,
+          34736,
+          1,
+          3,
+          3072,
+          0,
+          1,
+          3857,
+          3073,
+          34737,
+          443,
+          110,
+          3076,
+          0,
+          1,
+          9001
+        ],
+        "34737": "PCS Name = WGS 84 / Pseudo-Mercator|GCS Name = WGS 84|Datum = WGS_1984|Ellipsoid = WGS 84|Primem = Greenwich||ESRI PE String = PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Mercator_Auxiliary_Sphere\"],PARAMETER[\"False_Easting\",0.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",0.0],PARAMETER[\"Standard_Parallel_1\",0.0],PARAMETER[\"Auxiliary_Sphere_Type\",0.0],UNIT[\"Meter\",1.0]]|",
+        "42113": "-3.40282346638529011e+38"
+      },
+      "crs": "EPSG:3857",
+      "elevation_units": "m",
+      "array_dtype": "float32",
+      "shape_rows_columns": [
+        850,
+        1200
+      ],
+      "extent_order": "xmin,xmax,ymin,ymax",
+      "extent": [
+        -8339499.65277809,
+        -8274934.34811799,
+        5137042.270165927,
+        5184976.881566254
+      ],
+      "requested_extent_lonlat": [
+        -74.915,
+        -74.335,
+        41.84,
+        42.16
+      ],
+      "pixel_size_projected_m": [
+        53.804420550082966,
+        56.3936604709737
+      ],
+      "orientation": "Row 0 is north; columns increase east. Use imshow(origin='upper').",
+      "orientation_verified_by": "GeoTIFF ModelPixelScale and ModelTiepoint: first cell corner at xmin,ymax",
+      "resampling": "Server-side bilinear interpolation; raw F32 elevation, renderingRule None",
+      "nodata_handling": "TIFF nodata sentinel, non-finite values and omitted zero-offset/zero-byte-count TIFF tiles replaced by NaN; no land infilling",
+      "sparse_tiff_tile_indices_masked": [],
+      "finite_fraction": 1.0,
+      "nodata_count": 0,
+      "elevation_min_max_m": [
+        254.302001953125,
+        1273.5042724609375
+      ],
+      "elevation_quantiles_m": [
+        323.1712927246094,
+        630.9755859375,
+        1033.4845080566406
+      ],
+      "tiff_sha256": "f4b49f10ccc5acdd8b2799af7837d41db2998d141cbbdb3ee2123000709b7ff1",
+      "npz_sha256": "065a0a5f2dda9b802e87c0832a63d46ed9496fd771f7b9a7a1fc4b5d552e6738"
+    }
+  }
+}

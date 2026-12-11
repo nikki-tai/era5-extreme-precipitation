@@ -1,0 +1,19 @@
+{
+  "purpose": "Locations of the 63 native Daymet grid cells used for the Mill Brook basin average; these are not weather stations.",
+  "crs_wkt": "PROJCS[\"unnamed\", \n  GEOGCS[\"NAD83\", \n    DATUM[\"WGS_1984\", \n      SPHEROID[\"WGS 84\", 6378137.0, 298.257223563, AUTHORITY[\"EPSG\",\"7030\"]], \n      AUTHORITY[\"EPSG\",\"6326\"]], \n    PRIMEM[\"Greenwich\", 0.0], \n    UNIT[\"degree\", 0.017453292519943295], \n    AXIS[\"Longitude\", EAST], \n    AXIS[\"Latitude\", NORTH]], \n  PROJECTION[\"Lambert_Conformal_Conic_2SP\"], \n  PARAMETER[\"central_meridian\", -100.0], \n  PARAMETER[\"latitude_of_origin\", 42.5], \n  PARAMETER[\"standard_parallel_1\", 60.0], \n  PARAMETER[\"false_easting\", 0.0], \n  PARAMETER[\"false_northing\", 0.0], \n  PARAMETER[\"scale_factor\", 1.0], \n  PARAMETER[\"standard_parallel_2\", 25.0], \n  UNIT[\"m\", 1.0], \n  AXIS[\"x\", EAST], \n  AXIS[\"y\", NORTH]]",
+  "cell_size_m": 1000,
+  "center_snap_max_error_m": 2.939486876130104e-09,
+  "grid_source": {
+    "collection": "NASA/ORNL/DAYMET_V4",
+    "source_url": "https://developers.google.com/earth-engine/datasets/catalog/NASA_ORNL_DAYMET_V4",
+    "transform": "[1000, 0, -5802750, 0, -1000, 4984500]",
+    "downloaded": "2026-12-09",
+    "resampling": "None. Native grid sampled with sampleRectangle; projection retained.",
+    "coordinate_convention": "Affine applied directly to pixelCoordinates centers, without an additional half-pixel shift."
+  },
+  "original_center_file_sha256": "9df3052b65489fd93f3a9f893778192697907efffd8d3c2b1dcf382fc86abe8b",
+  "grid_file": "mill_brook_grid_cells.csv",
+  "grid_file_sha256": "abdc236bfaf2feb953c04410e4822e661fc8a556486cef66e29e9c6bf88c2d40",
+  "centers_inside_current_basin_polygon": 62,
+  "selection": "Preserves the 63 sampled cells in the original project input. All footprints intersect the catchment; 62 centers are inside the current polygon. Full pixel footprints are displayed, including portions extending beyond the basin edge."
+}

@@ -1,0 +1,3863 @@
+{
+  "selection": "Exactly 20 dates per product, basin and season, over 2001\u20132020",
+  "nearest_date_definition": "Absolute calendar-day distance to the nearest ERA5 top-20 date in the same basin and season; reuse allowed",
+  "date_proximity": [
+    {
+      "season": "Winter",
+      "proximity": "Same date",
+      "selected_daymet_dates": 841,
+      "percent": 40.04761904761905
+    },
+    {
+      "season": "Winter",
+      "proximity": "1\u20133 days away",
+      "selected_daymet_dates": 374,
+      "percent": 17.80952380952381
+    },
+    {
+      "season": "Winter",
+      "proximity": "None within 3 days",
+      "selected_daymet_dates": 885,
+      "percent": 42.142857142857146
+    },
+    {
+      "season": "Spring",
+      "proximity": "Same date",
+      "selected_daymet_dates": 672,
+      "percent": 32.0
+    },
+    {
+      "season": "Spring",
+      "proximity": "1\u20133 days away",
+      "selected_daymet_dates": 304,
+      "percent": 14.476190476190476
+    },
+    {
+      "season": "Spring",
+      "proximity": "None within 3 days",
+      "selected_daymet_dates": 1124,
+      "percent": 53.523809523809526
+    },
+    {
+      "season": "Summer",
+      "proximity": "Same date",
+      "selected_daymet_dates": 567,
+      "percent": 27.0
+    },
+    {
+      "season": "Summer",
+      "proximity": "1\u20133 days away",
+      "selected_daymet_dates": 299,
+      "percent": 14.238095238095237
+    },
+    {
+      "season": "Summer",
+      "proximity": "None within 3 days",
+      "selected_daymet_dates": 1234,
+      "percent": 58.76190476190476
+    },
+    {
+      "season": "Fall",
+      "proximity": "Same date",
+      "selected_daymet_dates": 834,
+      "percent": 39.714285714285715
+    },
+    {
+      "season": "Fall",
+      "proximity": "1\u20133 days away",
+      "selected_daymet_dates": 356,
+      "percent": 16.952380952380953
+    },
+    {
+      "season": "Fall",
+      "proximity": "None within 3 days",
+      "selected_daymet_dates": 910,
+      "percent": 43.333333333333336
+    }
+  ],
+  "summary": [
+    {
+      "season": "Fall",
+      "window_days": 1,
+      "lag_days": -1,
+      "same_day_amount_ratio": 0.09362829828950142,
+      "own_extreme_amount_ratio": 0.8990246848662088,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Fall",
+      "window_days": 1,
+      "lag_days": 0,
+      "same_day_amount_ratio": 0.6020757980628249,
+      "own_extreme_amount_ratio": 0.8958037972444481,
+      "date_overlap": 0.4
+    },
+    {
+      "season": "Fall",
+      "window_days": 1,
+      "lag_days": 1,
+      "same_day_amount_ratio": 0.34943044118849076,
+      "own_extreme_amount_ratio": 0.8971617848769496,
+      "date_overlap": 0.2
+    },
+    {
+      "season": "Fall",
+      "window_days": 3,
+      "lag_days": -1,
+      "same_day_amount_ratio": 0.47511737715622393,
+      "own_extreme_amount_ratio": 0.8656472860878702,
+      "date_overlap": 0.3
+    },
+    {
+      "season": "Fall",
+      "window_days": 3,
+      "lag_days": 0,
+      "same_day_amount_ratio": 0.7009026310283697,
+      "own_extreme_amount_ratio": 0.8654318848986771,
+      "date_overlap": 0.55
+    },
+    {
+      "season": "Fall",
+      "window_days": 3,
+      "lag_days": 1,
+      "same_day_amount_ratio": 0.6333820869306324,
+      "own_extreme_amount_ratio": 0.8636325541024494,
+      "date_overlap": 0.45
+    },
+    {
+      "season": "Spring",
+      "window_days": 1,
+      "lag_days": -1,
+      "same_day_amount_ratio": 0.09727941703024195,
+      "own_extreme_amount_ratio": 0.889650924201653,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Spring",
+      "window_days": 1,
+      "lag_days": 0,
+      "same_day_amount_ratio": 0.5593348001921404,
+      "own_extreme_amount_ratio": 0.8929224613501647,
+      "date_overlap": 0.3
+    },
+    {
+      "season": "Spring",
+      "window_days": 1,
+      "lag_days": 1,
+      "same_day_amount_ratio": 0.3026470810901829,
+      "own_extreme_amount_ratio": 0.8950451924726964,
+      "date_overlap": 0.15
+    },
+    {
+      "season": "Spring",
+      "window_days": 3,
+      "lag_days": -1,
+      "same_day_amount_ratio": 0.4708974800209541,
+      "own_extreme_amount_ratio": 0.8576006188928275,
+      "date_overlap": 0.25
+    },
+    {
+      "season": "Spring",
+      "window_days": 3,
+      "lag_days": 0,
+      "same_day_amount_ratio": 0.6632754016034712,
+      "own_extreme_amount_ratio": 0.8499490605790904,
+      "date_overlap": 0.4
+    },
+    {
+      "season": "Spring",
+      "window_days": 3,
+      "lag_days": 1,
+      "same_day_amount_ratio": 0.6277042025075995,
+      "own_extreme_amount_ratio": 0.8559882958815002,
+      "date_overlap": 0.35
+    },
+    {
+      "season": "Summer",
+      "window_days": 1,
+      "lag_days": -1,
+      "same_day_amount_ratio": 0.10646319971603543,
+      "own_extreme_amount_ratio": 0.8273109249619537,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Summer",
+      "window_days": 1,
+      "lag_days": 0,
+      "same_day_amount_ratio": 0.43126356558569423,
+      "own_extreme_amount_ratio": 0.8307693444475223,
+      "date_overlap": 0.25
+    },
+    {
+      "season": "Summer",
+      "window_days": 1,
+      "lag_days": 1,
+      "same_day_amount_ratio": 0.2857285526011269,
+      "own_extreme_amount_ratio": 0.8437607584410362,
+      "date_overlap": 0.15
+    },
+    {
+      "season": "Summer",
+      "window_days": 3,
+      "lag_days": -1,
+      "same_day_amount_ratio": 0.4084831188133941,
+      "own_extreme_amount_ratio": 0.7991020494823101,
+      "date_overlap": 0.2
+    },
+    {
+      "season": "Summer",
+      "window_days": 3,
+      "lag_days": 0,
+      "same_day_amount_ratio": 0.5574078703280243,
+      "own_extreme_amount_ratio": 0.8073280313136225,
+      "date_overlap": 0.35
+    },
+    {
+      "season": "Summer",
+      "window_days": 3,
+      "lag_days": 1,
+      "same_day_amount_ratio": 0.5166127136689168,
+      "own_extreme_amount_ratio": 0.8053986207975029,
+      "date_overlap": 0.35
+    },
+    {
+      "season": "Winter",
+      "window_days": 1,
+      "lag_days": -1,
+      "same_day_amount_ratio": 0.09265074881098444,
+      "own_extreme_amount_ratio": 0.9461739263454062,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Winter",
+      "window_days": 1,
+      "lag_days": 0,
+      "same_day_amount_ratio": 0.6280308071163038,
+      "own_extreme_amount_ratio": 0.9444587748881438,
+      "date_overlap": 0.4
+    },
+    {
+      "season": "Winter",
+      "window_days": 1,
+      "lag_days": 1,
+      "same_day_amount_ratio": 0.37628045085006584,
+      "own_extreme_amount_ratio": 0.9351795625292725,
+      "date_overlap": 0.15
+    },
+    {
+      "season": "Winter",
+      "window_days": 3,
+      "lag_days": -1,
+      "same_day_amount_ratio": 0.48922725331099776,
+      "own_extreme_amount_ratio": 0.8988492645249928,
+      "date_overlap": 0.25
+    },
+    {
+      "season": "Winter",
+      "window_days": 3,
+      "lag_days": 0,
+      "same_day_amount_ratio": 0.7664946951634558,
+      "own_extreme_amount_ratio": 0.8937408856319087,
+      "date_overlap": 0.55
+    },
+    {
+      "season": "Winter",
+      "window_days": 3,
+      "lag_days": 1,
+      "same_day_amount_ratio": 0.686428860499185,
+      "own_extreme_amount_ratio": 0.8937408856319087,
+      "date_overlap": 0.45
+    }
+  ],
+  "regional": [
+    {
+      "season": "Fall",
+      "window_days": 1,
+      "lag_days": -1,
+      "region": "North",
+      "same_day_amount_ratio": 0.08504635053840029,
+      "own_extreme_amount_ratio": 0.9237592628197127,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Fall",
+      "window_days": 1,
+      "lag_days": -1,
+      "region": "South",
+      "same_day_amount_ratio": 0.09886809928270246,
+      "own_extreme_amount_ratio": 0.8407802528665673,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Fall",
+      "window_days": 1,
+      "lag_days": 0,
+      "region": "North",
+      "same_day_amount_ratio": 0.6707933758936844,
+      "own_extreme_amount_ratio": 0.9174325618152032,
+      "date_overlap": 0.4
+    },
+    {
+      "season": "Fall",
+      "window_days": 1,
+      "lag_days": 0,
+      "region": "South",
+      "same_day_amount_ratio": 0.5445603480924962,
+      "own_extreme_amount_ratio": 0.8407802528665673,
+      "date_overlap": 0.35
+    },
+    {
+      "season": "Fall",
+      "window_days": 1,
+      "lag_days": 1,
+      "region": "North",
+      "same_day_amount_ratio": 0.3374926494152838,
+      "own_extreme_amount_ratio": 0.9198413487603836,
+      "date_overlap": 0.15
+    },
+    {
+      "season": "Fall",
+      "window_days": 1,
+      "lag_days": 1,
+      "region": "South",
+      "same_day_amount_ratio": 0.35697730661818483,
+      "own_extreme_amount_ratio": 0.8407802528665673,
+      "date_overlap": 0.2
+    },
+    {
+      "season": "Fall",
+      "window_days": 3,
+      "lag_days": -1,
+      "region": "North",
+      "same_day_amount_ratio": 0.5085475478768766,
+      "own_extreme_amount_ratio": 0.9010453725186087,
+      "date_overlap": 0.3
+    },
+    {
+      "season": "Fall",
+      "window_days": 3,
+      "lag_days": -1,
+      "region": "South",
+      "same_day_amount_ratio": 0.4288783447137758,
+      "own_extreme_amount_ratio": 0.8116244593460973,
+      "date_overlap": 0.25
+    },
+    {
+      "season": "Fall",
+      "window_days": 3,
+      "lag_days": 0,
+      "region": "North",
+      "same_day_amount_ratio": 0.7394581286385187,
+      "own_extreme_amount_ratio": 0.8966350578470654,
+      "date_overlap": 0.55
+    },
+    {
+      "season": "Fall",
+      "window_days": 3,
+      "lag_days": 0,
+      "region": "South",
+      "same_day_amount_ratio": 0.6048830794766389,
+      "own_extreme_amount_ratio": 0.8059278648007733,
+      "date_overlap": 0.5
+    },
+    {
+      "season": "Fall",
+      "window_days": 3,
+      "lag_days": 1,
+      "region": "North",
+      "same_day_amount_ratio": 0.6726449000301695,
+      "own_extreme_amount_ratio": 0.8966350578470654,
+      "date_overlap": 0.45
+    },
+    {
+      "season": "Fall",
+      "window_days": 3,
+      "lag_days": 1,
+      "region": "South",
+      "same_day_amount_ratio": 0.5656548641532536,
+      "own_extreme_amount_ratio": 0.8047802917639542,
+      "date_overlap": 0.4
+    },
+    {
+      "season": "Spring",
+      "window_days": 1,
+      "lag_days": -1,
+      "region": "North",
+      "same_day_amount_ratio": 0.1159155897285642,
+      "own_extreme_amount_ratio": 0.929411628612274,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Spring",
+      "window_days": 1,
+      "lag_days": -1,
+      "region": "South",
+      "same_day_amount_ratio": 0.06905912736938999,
+      "own_extreme_amount_ratio": 0.7751320325518898,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Spring",
+      "window_days": 1,
+      "lag_days": 0,
+      "region": "North",
+      "same_day_amount_ratio": 0.619093325188594,
+      "own_extreme_amount_ratio": 0.9355811231273425,
+      "date_overlap": 0.3
+    },
+    {
+      "season": "Spring",
+      "window_days": 1,
+      "lag_days": 0,
+      "region": "South",
+      "same_day_amount_ratio": 0.46029042044682444,
+      "own_extreme_amount_ratio": 0.7751320325518898,
+      "date_overlap": 0.3
+    },
+    {
+      "season": "Spring",
+      "window_days": 1,
+      "lag_days": 1,
+      "region": "North",
+      "same_day_amount_ratio": 0.3108316782479106,
+      "own_extreme_amount_ratio": 0.9309869133915033,
+      "date_overlap": 0.1
+    },
+    {
+      "season": "Spring",
+      "window_days": 1,
+      "lag_days": 1,
+      "region": "South",
+      "same_day_amount_ratio": 0.2789395724545623,
+      "own_extreme_amount_ratio": 0.7701175818837562,
+      "date_overlap": 0.15
+    },
+    {
+      "season": "Spring",
+      "window_days": 3,
+      "lag_days": -1,
+      "region": "North",
+      "same_day_amount_ratio": 0.4989713198453531,
+      "own_extreme_amount_ratio": 0.88847746317979,
+      "date_overlap": 0.25
+    },
+    {
+      "season": "Spring",
+      "window_days": 3,
+      "lag_days": -1,
+      "region": "South",
+      "same_day_amount_ratio": 0.40999761500018145,
+      "own_extreme_amount_ratio": 0.7651264123821672,
+      "date_overlap": 0.2
+    },
+    {
+      "season": "Spring",
+      "window_days": 3,
+      "lag_days": 0,
+      "region": "North",
+      "same_day_amount_ratio": 0.7006748288946106,
+      "own_extreme_amount_ratio": 0.8885422492735303,
+      "date_overlap": 0.42500000000000004
+    },
+    {
+      "season": "Spring",
+      "window_days": 3,
+      "lag_days": 0,
+      "region": "South",
+      "same_day_amount_ratio": 0.5874227143369589,
+      "own_extreme_amount_ratio": 0.76895035062854,
+      "date_overlap": 0.4
+    },
+    {
+      "season": "Spring",
+      "window_days": 3,
+      "lag_days": 1,
+      "region": "North",
+      "same_day_amount_ratio": 0.6458553763504365,
+      "own_extreme_amount_ratio": 0.8880191801981673,
+      "date_overlap": 0.35
+    },
+    {
+      "season": "Spring",
+      "window_days": 3,
+      "lag_days": 1,
+      "region": "South",
+      "same_day_amount_ratio": 0.5410182974181298,
+      "own_extreme_amount_ratio": 0.76895035062854,
+      "date_overlap": 0.35
+    },
+    {
+      "season": "Summer",
+      "window_days": 1,
+      "lag_days": -1,
+      "region": "North",
+      "same_day_amount_ratio": 0.09085638965115986,
+      "own_extreme_amount_ratio": 0.8766737511660939,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Summer",
+      "window_days": 1,
+      "lag_days": -1,
+      "region": "South",
+      "same_day_amount_ratio": 0.15817660477701181,
+      "own_extreme_amount_ratio": 0.7808932959033539,
+      "date_overlap": 0.05
+    },
+    {
+      "season": "Summer",
+      "window_days": 1,
+      "lag_days": 0,
+      "region": "North",
+      "same_day_amount_ratio": 0.4343086793134817,
+      "own_extreme_amount_ratio": 0.8821348790334276,
+      "date_overlap": 0.25
+    },
+    {
+      "season": "Summer",
+      "window_days": 1,
+      "lag_days": 0,
+      "region": "South",
+      "same_day_amount_ratio": 0.419692675931579,
+      "own_extreme_amount_ratio": 0.7808932959033539,
+      "date_overlap": 0.3
+    },
+    {
+      "season": "Summer",
+      "window_days": 1,
+      "lag_days": 1,
+      "region": "North",
+      "same_day_amount_ratio": 0.28066003789941474,
+      "own_extreme_amount_ratio": 0.8776442718973956,
+      "date_overlap": 0.1
+    },
+    {
+      "season": "Summer",
+      "window_days": 1,
+      "lag_days": 1,
+      "region": "South",
+      "same_day_amount_ratio": 0.310965201355637,
+      "own_extreme_amount_ratio": 0.7819909480280136,
+      "date_overlap": 0.2
+    },
+    {
+      "season": "Summer",
+      "window_days": 3,
+      "lag_days": -1,
+      "region": "North",
+      "same_day_amount_ratio": 0.4029460631503021,
+      "own_extreme_amount_ratio": 0.8469604183699451,
+      "date_overlap": 0.15
+    },
+    {
+      "season": "Summer",
+      "window_days": 3,
+      "lag_days": -1,
+      "region": "South",
+      "same_day_amount_ratio": 0.4141128230767441,
+      "own_extreme_amount_ratio": 0.7727713364168834,
+      "date_overlap": 0.3
+    },
+    {
+      "season": "Summer",
+      "window_days": 3,
+      "lag_days": 0,
+      "region": "North",
+      "same_day_amount_ratio": 0.544908339115387,
+      "own_extreme_amount_ratio": 0.848848581976037,
+      "date_overlap": 0.3
+    },
+    {
+      "season": "Summer",
+      "window_days": 3,
+      "lag_days": 0,
+      "region": "South",
+      "same_day_amount_ratio": 0.5605700008290386,
+      "own_extreme_amount_ratio": 0.7734546269657329,
+      "date_overlap": 0.45
+    },
+    {
+      "season": "Summer",
+      "window_days": 3,
+      "lag_days": 1,
+      "region": "North",
+      "same_day_amount_ratio": 0.5272040350821415,
+      "own_extreme_amount_ratio": 0.8504189030333665,
+      "date_overlap": 0.3
+    },
+    {
+      "season": "Summer",
+      "window_days": 3,
+      "lag_days": 1,
+      "region": "South",
+      "same_day_amount_ratio": 0.4985800241711324,
+      "own_extreme_amount_ratio": 0.7735033713488656,
+      "date_overlap": 0.35
+    },
+    {
+      "season": "Winter",
+      "window_days": 1,
+      "lag_days": -1,
+      "region": "North",
+      "same_day_amount_ratio": 0.09323399701942094,
+      "own_extreme_amount_ratio": 0.9843251823062538,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Winter",
+      "window_days": 1,
+      "lag_days": -1,
+      "region": "South",
+      "same_day_amount_ratio": 0.09214082716457102,
+      "own_extreme_amount_ratio": 0.8513394498543815,
+      "date_overlap": 0.0
+    },
+    {
+      "season": "Winter",
+      "window_days": 1,
+      "lag_days": 0,
+      "region": "North",
+      "same_day_amount_ratio": 0.6851105919286331,
+      "own_extreme_amount_ratio": 0.9755794050271951,
+      "date_overlap": 0.4
+    },
+    {
+      "season": "Winter",
+      "window_days": 1,
+      "lag_days": 0,
+      "region": "South",
+      "same_day_amount_ratio": 0.5442831260774803,
+      "own_extreme_amount_ratio": 0.8513394498543815,
+      "date_overlap": 0.35
+    },
+    {
+      "season": "Winter",
+      "window_days": 1,
+      "lag_days": 1,
+      "region": "North",
+      "same_day_amount_ratio": 0.40304527243989385,
+      "own_extreme_amount_ratio": 0.9747689427239232,
+      "date_overlap": 0.2
+    },
+    {
+      "season": "Winter",
+      "window_days": 1,
+      "lag_days": 1,
+      "region": "South",
+      "same_day_amount_ratio": 0.34372285774937583,
+      "own_extreme_amount_ratio": 0.8513394498543815,
+      "date_overlap": 0.15
+    },
+    {
+      "season": "Winter",
+      "window_days": 3,
+      "lag_days": -1,
+      "region": "North",
+      "same_day_amount_ratio": 0.5387219708966499,
+      "own_extreme_amount_ratio": 0.9343411195437934,
+      "date_overlap": 0.25
+    },
+    {
+      "season": "Winter",
+      "window_days": 3,
+      "lag_days": -1,
+      "region": "South",
+      "same_day_amount_ratio": 0.4199070539151485,
+      "own_extreme_amount_ratio": 0.7865151128572655,
+      "date_overlap": 0.2
+    },
+    {
+      "season": "Winter",
+      "window_days": 3,
+      "lag_days": 0,
+      "region": "North",
+      "same_day_amount_ratio": 0.8029595764892952,
+      "own_extreme_amount_ratio": 0.9281274130590501,
+      "date_overlap": 0.55
+    },
+    {
+      "season": "Winter",
+      "window_days": 3,
+      "lag_days": 0,
+      "region": "South",
+      "same_day_amount_ratio": 0.6343775768064076,
+      "own_extreme_amount_ratio": 0.7834565538943922,
+      "date_overlap": 0.45
+    },
+    {
+      "season": "Winter",
+      "window_days": 3,
+      "lag_days": 1,
+      "region": "North",
+      "same_day_amount_ratio": 0.7482933564533232,
+      "own_extreme_amount_ratio": 0.9271034595583877,
+      "date_overlap": 0.45
+    },
+    {
+      "season": "Winter",
+      "window_days": 3,
+      "lag_days": 1,
+      "region": "South",
+      "same_day_amount_ratio": 0.6023286952510305,
+      "own_extreme_amount_ratio": 0.7831438437880529,
+      "date_overlap": 0.4
+    }
+  ],
+  "intervals": [
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "All",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.6280308071163038,
+      "lo": 0.6027424621544305,
+      "hi": 0.6854722042851922,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "All",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.9444587748881438,
+      "lo": 0.91564291018148,
+      "hi": 0.9636421510739256,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "All",
+      "metric": "date_overlap",
+      "estimate": 0.4,
+      "lo": 0.35,
+      "hi": 0.45,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "All",
+      "metric": "paired_amount_gap",
+      "estimate": 0.2743695932571435,
+      "lo": 0.24353442333147754,
+      "hi": 0.31178199596353834,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "North",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.6851105919286331,
+      "lo": 0.6492950004435503,
+      "hi": 0.753175131394334,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "North",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.9755794050271951,
+      "lo": 0.9591731997569214,
+      "hi": 1.0087926724412815,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "North",
+      "metric": "date_overlap",
+      "estimate": 0.4,
+      "lo": 0.35,
+      "hi": 0.475,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "North",
+      "metric": "paired_amount_gap",
+      "estimate": 0.27413629933193434,
+      "lo": 0.23655373145303382,
+      "hi": 0.3235350718272678,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "South",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.5442831260774803,
+      "lo": 0.5103138687887965,
+      "hi": 0.5998555242201218,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "South",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.8513394498543815,
+      "lo": 0.8032596410179957,
+      "hi": 0.8875651765979903,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "South",
+      "metric": "date_overlap",
+      "estimate": 0.35,
+      "lo": 0.3,
+      "hi": 0.45,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter",
+      "region": "South",
+      "metric": "paired_amount_gap",
+      "estimate": 0.2792124512509425,
+      "lo": 0.23608188914847883,
+      "hi": 0.31380873590923625,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "All",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.43126356558569423,
+      "lo": 0.3953873269273041,
+      "hi": 0.476870705980407,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "All",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.8307693444475223,
+      "lo": 0.8118251415349834,
+      "hi": 0.8622428090521079,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "All",
+      "metric": "date_overlap",
+      "estimate": 0.25,
+      "lo": 0.2,
+      "hi": 0.3,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "All",
+      "metric": "paired_amount_gap",
+      "estimate": 0.387395618787661,
+      "lo": 0.3525675708232046,
+      "hi": 0.4191116266043978,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "North",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.4343086793134817,
+      "lo": 0.4008641200666569,
+      "hi": 0.4926346319366102,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "North",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.8821348790334276,
+      "lo": 0.8465570924877127,
+      "hi": 0.9113563981175937,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "North",
+      "metric": "date_overlap",
+      "estimate": 0.25,
+      "lo": 0.19937500000000058,
+      "hi": 0.275,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "North",
+      "metric": "paired_amount_gap",
+      "estimate": 0.40733567068909166,
+      "lo": 0.3829071052904025,
+      "hi": 0.4541992095866935,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "South",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.419692675931579,
+      "lo": 0.37474164674103205,
+      "hi": 0.46368050107481684,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "South",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.7808932959033539,
+      "lo": 0.7389410184867303,
+      "hi": 0.8145498571023856,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "South",
+      "metric": "date_overlap",
+      "estimate": 0.3,
+      "lo": 0.25,
+      "hi": 0.35,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Summer",
+      "region": "South",
+      "metric": "paired_amount_gap",
+      "estimate": 0.34690774452730777,
+      "lo": 0.27781962210980166,
+      "hi": 0.39962255766789667,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "All",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.19676724153060954,
+      "lo": 0.14179465019275836,
+      "hi": 0.28048276673838834,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "All",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.11368943044062152,
+      "lo": 0.06430188341257354,
+      "hi": 0.14327826554654116,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "All",
+      "metric": "date_overlap",
+      "estimate": 0.15000000000000002,
+      "lo": 0.04999999999999999,
+      "hi": 0.2,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "All",
+      "metric": "paired_amount_gap",
+      "estimate": -0.1130260255305175,
+      "lo": -0.1578264069237389,
+      "hi": -0.06157471163954615,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "North",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.2508019126151514,
+      "lo": 0.1757374709002517,
+      "hi": 0.34168896818633937,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "North",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.09344452599376751,
+      "lo": 0.06623772229268807,
+      "hi": 0.1468415860848388,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "North",
+      "metric": "date_overlap",
+      "estimate": 0.15000000000000002,
+      "lo": 0.09999999999999998,
+      "hi": 0.275,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "North",
+      "metric": "paired_amount_gap",
+      "estimate": -0.13319937135715731,
+      "lo": -0.1995794320239037,
+      "hi": -0.08062868276938005,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "South",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.12459045014590131,
+      "lo": 0.074357391970449,
+      "hi": 0.19782282713624513,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "South",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.0704461539510276,
+      "lo": 0.011230561865129598,
+      "hi": 0.1329655850926181,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "South",
+      "metric": "date_overlap",
+      "estimate": 0.04999999999999999,
+      "lo": -0.04999999999999999,
+      "hi": 0.15000000000000002,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 1,
+      "season": "Winter \u2212 summer",
+      "region": "South",
+      "metric": "paired_amount_gap",
+      "estimate": -0.06769529327636525,
+      "lo": -0.1319707922266277,
+      "hi": 0.011667079569697725,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "All",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.7664946951634558,
+      "lo": 0.7193092126730931,
+      "hi": 0.7867879776680491,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "All",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.8937408856319087,
+      "lo": 0.8674152507876893,
+      "hi": 0.9139245338368305,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "All",
+      "metric": "date_overlap",
+      "estimate": 0.55,
+      "lo": 0.45,
+      "hi": 0.55,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "All",
+      "metric": "paired_amount_gap",
+      "estimate": 0.1402978516716482,
+      "lo": 0.11436942005167494,
+      "hi": 0.14907419013680112,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "North",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.8029595764892952,
+      "lo": 0.7734709686877091,
+      "hi": 0.8319489926574304,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "North",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.9281274130590501,
+      "lo": 0.9070274425304532,
+      "hi": 0.9606758531465184,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "North",
+      "metric": "date_overlap",
+      "estimate": 0.55,
+      "lo": 0.5,
+      "hi": 0.6,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "North",
+      "metric": "paired_amount_gap",
+      "estimate": 0.13363798053763698,
+      "lo": 0.1064456860333601,
+      "hi": 0.1478414142094254,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "South",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.6343775768064076,
+      "lo": 0.6050720850881763,
+      "hi": 0.6789829572750052,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "South",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.7834565538943922,
+      "lo": 0.7488153283499775,
+      "hi": 0.810610990988212,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "South",
+      "metric": "date_overlap",
+      "estimate": 0.45,
+      "lo": 0.4,
+      "hi": 0.55,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter",
+      "region": "South",
+      "metric": "paired_amount_gap",
+      "estimate": 0.15373379232925422,
+      "lo": 0.10787570664573842,
+      "hi": 0.17118923531466435,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "All",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.5574078703280243,
+      "lo": 0.5207488315599169,
+      "hi": 0.590579223048167,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "All",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.8073280313136225,
+      "lo": 0.7849736805618793,
+      "hi": 0.832241166208818,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "All",
+      "metric": "date_overlap",
+      "estimate": 0.35,
+      "lo": 0.3,
+      "hi": 0.4,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "All",
+      "metric": "paired_amount_gap",
+      "estimate": 0.2427065603747759,
+      "lo": 0.2109677732675433,
+      "hi": 0.26451238026998897,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "North",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.544908339115387,
+      "lo": 0.5231284535427955,
+      "hi": 0.5964106685718017,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "North",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.848848581976037,
+      "lo": 0.8068006727688204,
+      "hi": 0.8771653029927345,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "North",
+      "metric": "date_overlap",
+      "estimate": 0.3,
+      "lo": 0.25,
+      "hi": 0.35,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "North",
+      "metric": "paired_amount_gap",
+      "estimate": 0.27418169518337165,
+      "lo": 0.23599921079189098,
+      "hi": 0.3080413634673942,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "South",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.5605700008290386,
+      "lo": 0.4991396888778228,
+      "hi": 0.6010191748097305,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "South",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.7734546269657329,
+      "lo": 0.7211399499372287,
+      "hi": 0.8023681924034388,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "South",
+      "metric": "date_overlap",
+      "estimate": 0.45,
+      "lo": 0.35,
+      "hi": 0.55,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Summer",
+      "region": "South",
+      "metric": "paired_amount_gap",
+      "estimate": 0.19009608105698494,
+      "lo": 0.14100972108225904,
+      "hi": 0.2323638858620565,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "All",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.2090868248354315,
+      "lo": 0.14171378120117364,
+      "hi": 0.2520930872567598,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "All",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.08641285431828616,
+      "lo": 0.048100394565292984,
+      "hi": 0.11877211465863684,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "All",
+      "metric": "date_overlap",
+      "estimate": 0.20000000000000007,
+      "lo": 0.09999999999999998,
+      "hi": 0.25000000000000006,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "All",
+      "metric": "paired_amount_gap",
+      "estimate": -0.10240870870312768,
+      "lo": -0.13849825380454187,
+      "hi": -0.07274754641987177,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "North",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.2580512373739081,
+      "lo": 0.19165838830868712,
+      "hi": 0.29745516845257386,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "North",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.07927883108301315,
+      "lo": 0.04865057487865308,
+      "hi": 0.1367536837616324,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "North",
+      "metric": "date_overlap",
+      "estimate": 0.25000000000000006,
+      "lo": 0.15000000000000002,
+      "hi": 0.32500000000000007,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "North",
+      "metric": "paired_amount_gap",
+      "estimate": -0.14054371464573467,
+      "lo": -0.18572644306561328,
+      "hi": -0.10122965677491566,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "South",
+      "metric": "same_day_amount_ratio",
+      "estimate": 0.07380757597736898,
+      "lo": 0.02296546773236863,
+      "hi": 0.15561405949146967,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "South",
+      "metric": "own_extreme_amount_ratio",
+      "estimate": 0.01000192692865931,
+      "lo": -0.03273650303088496,
+      "hi": 0.07265418911188169,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "South",
+      "metric": "date_overlap",
+      "estimate": 0.0,
+      "lo": -0.09999999999999998,
+      "hi": 0.15000000000000002,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    },
+    {
+      "window_days": 3,
+      "season": "Winter \u2212 summer",
+      "region": "South",
+      "metric": "paired_amount_gap",
+      "estimate": -0.03636228872773073,
+      "lo": -0.10405826774650972,
+      "hi": 0.011229723510895465,
+      "bootstrap_replicates": 1000,
+      "seed": 7121
+    }
+  ],
+  "rainfall_level_groups": [
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.75,
+      "amount_ratio": 0.8370629171809421
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.755,
+      "amount_ratio": 0.8352548981232186
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.76,
+      "amount_ratio": 0.8484441393869249
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.765,
+      "amount_ratio": 0.8362150326934932
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.77,
+      "amount_ratio": 0.8396099420872365
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.775,
+      "amount_ratio": 0.843454402368326
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.78,
+      "amount_ratio": 0.8562673255649083
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.785,
+      "amount_ratio": 0.8425721012814305
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.79,
+      "amount_ratio": 0.855342345052317
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.795,
+      "amount_ratio": 0.8671951919375148
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.8,
+      "amount_ratio": 0.8519071009876507
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.805,
+      "amount_ratio": 0.8604640184176082
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.81,
+      "amount_ratio": 0.8593026859885904
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.815,
+      "amount_ratio": 0.8569449732286594
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.8200000000000001,
+      "amount_ratio": 0.8646858560021287
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.825,
+      "amount_ratio": 0.8631929933591722
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.83,
+      "amount_ratio": 0.8738937413601681
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.835,
+      "amount_ratio": 0.8809935917682972
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.84,
+      "amount_ratio": 0.8783206309077226
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.845,
+      "amount_ratio": 0.8860998297401346
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.85,
+      "amount_ratio": 0.8816766824651503
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.855,
+      "amount_ratio": 0.8940231571876729
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.86,
+      "amount_ratio": 0.898547031195801
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.865,
+      "amount_ratio": 0.8991592219952
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.87,
+      "amount_ratio": 0.8959242936904792
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.875,
+      "amount_ratio": 0.8991709623347938
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.88,
+      "amount_ratio": 0.906970088352831
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.885,
+      "amount_ratio": 0.925209864214322
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.89,
+      "amount_ratio": 0.928378127171239
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.895,
+      "amount_ratio": 0.9324878535409256
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.9,
+      "amount_ratio": 0.9183480640649895
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.905,
+      "amount_ratio": 0.9173080709754612
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.91,
+      "amount_ratio": 0.9259818851234921
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.915,
+      "amount_ratio": 0.926686432295607
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.92,
+      "amount_ratio": 0.9195348613752681
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.925,
+      "amount_ratio": 0.9380033299569146
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.9299999999999999,
+      "amount_ratio": 0.928844071485069
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.935,
+      "amount_ratio": 0.92757120780753
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.94,
+      "amount_ratio": 0.9395212977393614
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.9450000000000001,
+      "amount_ratio": 0.9465899426657409
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.95,
+      "amount_ratio": 0.9460630393808092
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.9550000000000001,
+      "amount_ratio": 0.9258252487111888
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.96,
+      "amount_ratio": 0.927143630520687
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.965,
+      "amount_ratio": 0.9199987055434931
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.97,
+      "amount_ratio": 0.9209953621176005
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.975,
+      "amount_ratio": 0.912753341939559
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.98,
+      "amount_ratio": 0.9083119535573982
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.985,
+      "amount_ratio": 0.8881163042163722
+    },
+    {
+      "season": "Fall",
+      "region": "North",
+      "quantile": 0.99,
+      "amount_ratio": 0.9276494507703452
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.75,
+      "amount_ratio": 1.5866769672248862
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.755,
+      "amount_ratio": 1.5356017320071802
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.76,
+      "amount_ratio": 1.3429746521706725
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.765,
+      "amount_ratio": 1.3381530313780672
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.77,
+      "amount_ratio": 1.219347998835386
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.775,
+      "amount_ratio": 1.078508233836936
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.78,
+      "amount_ratio": 1.0984698524908263
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.785,
+      "amount_ratio": 1.050668996111026
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.79,
+      "amount_ratio": 1.0436308485949335
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.795,
+      "amount_ratio": 0.9797931486706746
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.8,
+      "amount_ratio": 0.9620680694651668
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.805,
+      "amount_ratio": 0.9295006283361006
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.81,
+      "amount_ratio": 0.9416531619319697
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.815,
+      "amount_ratio": 0.9031736412302316
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.8200000000000001,
+      "amount_ratio": 0.8893664065362902
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.825,
+      "amount_ratio": 0.8842802486622773
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.83,
+      "amount_ratio": 0.8839122372084736
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.835,
+      "amount_ratio": 0.8700266569271176
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.84,
+      "amount_ratio": 0.851599241214205
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.845,
+      "amount_ratio": 0.8437629797704199
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.85,
+      "amount_ratio": 0.8444483653677078
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.855,
+      "amount_ratio": 0.8443182415532342
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.86,
+      "amount_ratio": 0.8298633612874016
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.865,
+      "amount_ratio": 0.8170891352369375
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.87,
+      "amount_ratio": 0.8076083041922002
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.875,
+      "amount_ratio": 0.8162635602607562
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.88,
+      "amount_ratio": 0.8049704329267261
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.885,
+      "amount_ratio": 0.8100999236359461
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.89,
+      "amount_ratio": 0.8012862032068134
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.895,
+      "amount_ratio": 0.804283941245961
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.9,
+      "amount_ratio": 0.8061751352185501
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.905,
+      "amount_ratio": 0.8033650060092208
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.91,
+      "amount_ratio": 0.8045058852787483
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.915,
+      "amount_ratio": 0.7942568871499889
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.92,
+      "amount_ratio": 0.802561362242748
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.925,
+      "amount_ratio": 0.7939977656573587
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.9299999999999999,
+      "amount_ratio": 0.8135932942159595
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.935,
+      "amount_ratio": 0.8025631595625726
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.94,
+      "amount_ratio": 0.7982418027562426
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.9450000000000001,
+      "amount_ratio": 0.7845876540305464
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.95,
+      "amount_ratio": 0.8001886906748218
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.9550000000000001,
+      "amount_ratio": 0.7922385649557506
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.96,
+      "amount_ratio": 0.8128860041761263
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.965,
+      "amount_ratio": 0.8229164055181409
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.97,
+      "amount_ratio": 0.8172605151762529
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.975,
+      "amount_ratio": 0.7988728849873006
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.98,
+      "amount_ratio": 0.8175700229929213
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.985,
+      "amount_ratio": 0.8173208525115775
+    },
+    {
+      "season": "Fall",
+      "region": "South",
+      "quantile": 0.99,
+      "amount_ratio": 0.8219898945105103
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.75,
+      "amount_ratio": 1.0075755080812685
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.755,
+      "amount_ratio": 1.0062703446418182
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.76,
+      "amount_ratio": 0.9987563995353089
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.765,
+      "amount_ratio": 1.000192865321594
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.77,
+      "amount_ratio": 1.0050199453369053
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.775,
+      "amount_ratio": 1.0189328324814413
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.78,
+      "amount_ratio": 1.0133882512665255
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.785,
+      "amount_ratio": 1.0111321561964213
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.79,
+      "amount_ratio": 1.0163460936841733
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.795,
+      "amount_ratio": 1.0219532794502524
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.8,
+      "amount_ratio": 1.0225554650316524
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.805,
+      "amount_ratio": 1.0240515754321835
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.81,
+      "amount_ratio": 1.0124751877075697
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.815,
+      "amount_ratio": 1.0159515339706005
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.8200000000000001,
+      "amount_ratio": 1.012050927883948
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.825,
+      "amount_ratio": 1.0148146638700433
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.83,
+      "amount_ratio": 1.020443063439122
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.835,
+      "amount_ratio": 1.0209481457443303
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.84,
+      "amount_ratio": 1.0235667859398623
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.845,
+      "amount_ratio": 1.0401307555834571
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.85,
+      "amount_ratio": 1.046225900176222
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.855,
+      "amount_ratio": 1.0368711454313198
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.86,
+      "amount_ratio": 1.0558328686359284
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.865,
+      "amount_ratio": 1.0388753597261937
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.87,
+      "amount_ratio": 1.0347865165052674
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.875,
+      "amount_ratio": 1.0164947550791745
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.88,
+      "amount_ratio": 1.0053075161577432
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.885,
+      "amount_ratio": 1.0098454307981253
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.89,
+      "amount_ratio": 1.0032540037316455
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.895,
+      "amount_ratio": 1.0074682681172042
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.9,
+      "amount_ratio": 0.9943913686491782
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.905,
+      "amount_ratio": 0.9958908498343745
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.91,
+      "amount_ratio": 1.0094630420586073
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.915,
+      "amount_ratio": 1.0065891513412284
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.92,
+      "amount_ratio": 1.005951549582236
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.925,
+      "amount_ratio": 0.9943411931791178
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.9299999999999999,
+      "amount_ratio": 0.981993943567526
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.935,
+      "amount_ratio": 0.9914752327414273
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.94,
+      "amount_ratio": 0.9907003971400462
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.9450000000000001,
+      "amount_ratio": 1.0008876891272256
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.95,
+      "amount_ratio": 0.9871900881665399
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.9550000000000001,
+      "amount_ratio": 0.9902618646916298
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.96,
+      "amount_ratio": 0.9704356982717641
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.965,
+      "amount_ratio": 0.9677522215497607
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.97,
+      "amount_ratio": 0.9589057684472524
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.975,
+      "amount_ratio": 0.9624175672337035
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.98,
+      "amount_ratio": 0.9412958629531311
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.985,
+      "amount_ratio": 0.9506938078481065
+    },
+    {
+      "season": "Spring",
+      "region": "North",
+      "quantile": 0.99,
+      "amount_ratio": 0.957516645017395
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.75,
+      "amount_ratio": 1.0387421494363331
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.755,
+      "amount_ratio": 1.0807113193987947
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.76,
+      "amount_ratio": 1.0457973566470218
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.765,
+      "amount_ratio": 0.9817977116233005
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.77,
+      "amount_ratio": 0.870389162541442
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.775,
+      "amount_ratio": 0.8738866036237906
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.78,
+      "amount_ratio": 0.9140435796093441
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.785,
+      "amount_ratio": 0.8882298517378033
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.79,
+      "amount_ratio": 0.9032595749998403
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.795,
+      "amount_ratio": 0.8778504368994805
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.8,
+      "amount_ratio": 0.8739047066806032
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.805,
+      "amount_ratio": 0.8728618522611566
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.81,
+      "amount_ratio": 0.8690439444517131
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.815,
+      "amount_ratio": 0.860140689439238
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.8200000000000001,
+      "amount_ratio": 0.8683923437455461
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.825,
+      "amount_ratio": 0.8633475447293096
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.83,
+      "amount_ratio": 0.8622855020705372
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.835,
+      "amount_ratio": 0.8796059403443579
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.84,
+      "amount_ratio": 0.8848239644856741
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.845,
+      "amount_ratio": 0.8803093076174741
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.85,
+      "amount_ratio": 0.8895713368495602
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.855,
+      "amount_ratio": 0.8937370888384196
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.86,
+      "amount_ratio": 0.8885691325205592
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.865,
+      "amount_ratio": 0.8935490246440925
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.87,
+      "amount_ratio": 0.8825845841079326
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.875,
+      "amount_ratio": 0.8954296045912827
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.88,
+      "amount_ratio": 0.8741243031923285
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.885,
+      "amount_ratio": 0.872673443303717
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.89,
+      "amount_ratio": 0.8675118668064583
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.895,
+      "amount_ratio": 0.8638978084358107
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.9,
+      "amount_ratio": 0.8536454524990118
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.905,
+      "amount_ratio": 0.8636015693409577
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.91,
+      "amount_ratio": 0.8527521968001291
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.915,
+      "amount_ratio": 0.8492924597697878
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.92,
+      "amount_ratio": 0.8520451154407841
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.925,
+      "amount_ratio": 0.8363892742984185
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.9299999999999999,
+      "amount_ratio": 0.8432959290015416
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.935,
+      "amount_ratio": 0.8507689859033284
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.94,
+      "amount_ratio": 0.8336582006067011
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.9450000000000001,
+      "amount_ratio": 0.8325755531745116
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.95,
+      "amount_ratio": 0.8334142422345311
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.9550000000000001,
+      "amount_ratio": 0.8357927575329351
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.96,
+      "amount_ratio": 0.8465237648659723
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.965,
+      "amount_ratio": 0.8332141232439473
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.97,
+      "amount_ratio": 0.8163364901208663
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.975,
+      "amount_ratio": 0.8093981326764035
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.98,
+      "amount_ratio": 0.8323198387516888
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.985,
+      "amount_ratio": 0.802882208917607
+    },
+    {
+      "season": "Spring",
+      "region": "South",
+      "quantile": 0.99,
+      "amount_ratio": 0.7947740037232863
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.75,
+      "amount_ratio": 0.8314041225208931
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.755,
+      "amount_ratio": 0.816393590660296
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.76,
+      "amount_ratio": 0.8147671309051532
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.765,
+      "amount_ratio": 0.8152403515731236
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.77,
+      "amount_ratio": 0.8073784853810414
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.775,
+      "amount_ratio": 0.8062022206117884
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.78,
+      "amount_ratio": 0.8112479158581489
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.785,
+      "amount_ratio": 0.7953434000160441
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.79,
+      "amount_ratio": 0.8037769633874797
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.795,
+      "amount_ratio": 0.8010135244496221
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.8,
+      "amount_ratio": 0.7899446959814128
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.805,
+      "amount_ratio": 0.794952557454693
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.81,
+      "amount_ratio": 0.7908418203816509
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.815,
+      "amount_ratio": 0.7945031457058946
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.8200000000000001,
+      "amount_ratio": 0.7817554802600024
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.825,
+      "amount_ratio": 0.7960163396454482
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.83,
+      "amount_ratio": 0.7819697967577959
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.835,
+      "amount_ratio": 0.7743750510388007
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.84,
+      "amount_ratio": 0.7816021414591602
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.845,
+      "amount_ratio": 0.7734440942041753
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.85,
+      "amount_ratio": 0.7816725994256973
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.855,
+      "amount_ratio": 0.7764433529031052
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.86,
+      "amount_ratio": 0.7731159234398092
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.865,
+      "amount_ratio": 0.7851622685512044
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.87,
+      "amount_ratio": 0.7869794577958986
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.875,
+      "amount_ratio": 0.7849994010810474
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.88,
+      "amount_ratio": 0.7898488099313572
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.885,
+      "amount_ratio": 0.7909681846611066
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.89,
+      "amount_ratio": 0.7878362794278809
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.895,
+      "amount_ratio": 0.7977884046056776
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.9,
+      "amount_ratio": 0.791218504619815
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.905,
+      "amount_ratio": 0.7942678003433422
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.91,
+      "amount_ratio": 0.7914789536646951
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.915,
+      "amount_ratio": 0.7972723734620394
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.92,
+      "amount_ratio": 0.799376100584146
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.925,
+      "amount_ratio": 0.809404381147512
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.9299999999999999,
+      "amount_ratio": 0.8149978231205092
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.935,
+      "amount_ratio": 0.8121757214859746
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.94,
+      "amount_ratio": 0.8124384754294012
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.9450000000000001,
+      "amount_ratio": 0.8133559566085823
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.95,
+      "amount_ratio": 0.825509516420604
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.9550000000000001,
+      "amount_ratio": 0.8234726040165967
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.96,
+      "amount_ratio": 0.8161463894823732
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.965,
+      "amount_ratio": 0.8361552085578049
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.97,
+      "amount_ratio": 0.8392370904561565
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.975,
+      "amount_ratio": 0.8398043464981833
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.98,
+      "amount_ratio": 0.8382995489989038
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.985,
+      "amount_ratio": 0.8532111363028346
+    },
+    {
+      "season": "Summer",
+      "region": "North",
+      "quantile": 0.99,
+      "amount_ratio": 0.847185909095101
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.75,
+      "amount_ratio": 0.7358463075762604
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.755,
+      "amount_ratio": 0.7291747626809448
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.76,
+      "amount_ratio": 0.7301203566452541
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.765,
+      "amount_ratio": 0.725396729855381
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.77,
+      "amount_ratio": 0.7226412375328519
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.775,
+      "amount_ratio": 0.7198711239655928
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.78,
+      "amount_ratio": 0.7009938978282603
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.785,
+      "amount_ratio": 0.7057555498319883
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.79,
+      "amount_ratio": 0.7035745213595729
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.795,
+      "amount_ratio": 0.7021940019159143
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.8,
+      "amount_ratio": 0.6935072409395223
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.805,
+      "amount_ratio": 0.6951692011534254
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.81,
+      "amount_ratio": 0.6987887523974168
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.815,
+      "amount_ratio": 0.6975772455971759
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.8200000000000001,
+      "amount_ratio": 0.6956202403384493
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.825,
+      "amount_ratio": 0.6948476337697256
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.83,
+      "amount_ratio": 0.6943259252040744
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.835,
+      "amount_ratio": 0.6901380714144592
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.84,
+      "amount_ratio": 0.6903174722770937
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.845,
+      "amount_ratio": 0.6828800913725583
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.85,
+      "amount_ratio": 0.6875261214086572
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.855,
+      "amount_ratio": 0.681620374021942
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.86,
+      "amount_ratio": 0.6838498455248017
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.865,
+      "amount_ratio": 0.6826866432759195
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.87,
+      "amount_ratio": 0.6758095329702334
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.875,
+      "amount_ratio": 0.6719316680406767
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.88,
+      "amount_ratio": 0.6773604572003347
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.885,
+      "amount_ratio": 0.692380573507853
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.89,
+      "amount_ratio": 0.6891940581961722
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.895,
+      "amount_ratio": 0.6853071108288293
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.9,
+      "amount_ratio": 0.6889288063318568
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.905,
+      "amount_ratio": 0.6934861801525207
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.91,
+      "amount_ratio": 0.6911329032739499
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.915,
+      "amount_ratio": 0.6961289130236008
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.92,
+      "amount_ratio": 0.702690055553955
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.925,
+      "amount_ratio": 0.7015623273235743
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.9299999999999999,
+      "amount_ratio": 0.7054273039331702
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.935,
+      "amount_ratio": 0.6983926331701786
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.94,
+      "amount_ratio": 0.7014500413585935
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.9450000000000001,
+      "amount_ratio": 0.705049739804866
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.95,
+      "amount_ratio": 0.7110118289987531
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.9550000000000001,
+      "amount_ratio": 0.6954360990639443
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.96,
+      "amount_ratio": 0.7146684190210149
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.965,
+      "amount_ratio": 0.7149878848152829
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.97,
+      "amount_ratio": 0.7084346271960804
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.975,
+      "amount_ratio": 0.7282797111068362
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.98,
+      "amount_ratio": 0.7332015335549802
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.985,
+      "amount_ratio": 0.7441410662239549
+    },
+    {
+      "season": "Summer",
+      "region": "South",
+      "quantile": 0.99,
+      "amount_ratio": 0.7700953194790014
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.75,
+      "amount_ratio": 0.9343360161626035
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.755,
+      "amount_ratio": 0.9236748262621775
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.76,
+      "amount_ratio": 0.937013234235769
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.765,
+      "amount_ratio": 0.933705300931981
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.77,
+      "amount_ratio": 0.9374485345883619
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.775,
+      "amount_ratio": 0.9561539638679991
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.78,
+      "amount_ratio": 0.9500138785597255
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.785,
+      "amount_ratio": 0.9323996843163626
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.79,
+      "amount_ratio": 0.942656802628602
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.795,
+      "amount_ratio": 0.9547256000522027
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.8,
+      "amount_ratio": 0.9473699900499882
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.805,
+      "amount_ratio": 0.94337719698648
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.81,
+      "amount_ratio": 0.9383702944949278
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.815,
+      "amount_ratio": 0.9658977092204389
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.8200000000000001,
+      "amount_ratio": 0.9704993660601646
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.825,
+      "amount_ratio": 0.9756546751729185
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.83,
+      "amount_ratio": 0.9803174738220645
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.835,
+      "amount_ratio": 0.9990795591409652
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.84,
+      "amount_ratio": 1.0174752645996428
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.845,
+      "amount_ratio": 1.0146505501139749
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.85,
+      "amount_ratio": 1.0068355567273017
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.855,
+      "amount_ratio": 1.0151138675387112
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.86,
+      "amount_ratio": 1.0346631865785572
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.865,
+      "amount_ratio": 1.0326790926094322
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.87,
+      "amount_ratio": 1.037171407076389
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.875,
+      "amount_ratio": 1.041876210778462
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.88,
+      "amount_ratio": 1.036526656414632
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.885,
+      "amount_ratio": 1.0259070521197198
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.89,
+      "amount_ratio": 1.0347267897524515
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.895,
+      "amount_ratio": 1.0494681095939487
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.9,
+      "amount_ratio": 1.0414317214046858
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.905,
+      "amount_ratio": 1.0403312115881493
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.91,
+      "amount_ratio": 1.0295807724952806
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.915,
+      "amount_ratio": 1.0244318144696192
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.92,
+      "amount_ratio": 1.0530464004512197
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.925,
+      "amount_ratio": 1.0410904280290578
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.9299999999999999,
+      "amount_ratio": 1.0310996719778682
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.935,
+      "amount_ratio": 1.0331848856077157
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.94,
+      "amount_ratio": 1.0401690785086033
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.9450000000000001,
+      "amount_ratio": 1.020415627490254
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.95,
+      "amount_ratio": 1.0231119973182523
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.9550000000000001,
+      "amount_ratio": 1.0152088627506035
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.96,
+      "amount_ratio": 1.0446878944241755
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.965,
+      "amount_ratio": 1.0334388154493932
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.97,
+      "amount_ratio": 1.0285793369808904
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.975,
+      "amount_ratio": 1.0025805963845427
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.98,
+      "amount_ratio": 1.0153466062162682
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.985,
+      "amount_ratio": 0.9927628703139298
+    },
+    {
+      "season": "Winter",
+      "region": "North",
+      "quantile": 0.99,
+      "amount_ratio": 1.0187668014531968
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.75,
+      "amount_ratio": 0.9624222776414895
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.755,
+      "amount_ratio": 0.9727314477107954
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.76,
+      "amount_ratio": 0.9765210467891574
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.765,
+      "amount_ratio": 0.9792706456889482
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.77,
+      "amount_ratio": 0.9616297737250862
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.775,
+      "amount_ratio": 0.9574304242841652
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.78,
+      "amount_ratio": 0.9380118554076563
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.785,
+      "amount_ratio": 0.910222805969232
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.79,
+      "amount_ratio": 0.8780020921664431
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.795,
+      "amount_ratio": 0.8911760476854493
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.8,
+      "amount_ratio": 0.8876180841036676
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.805,
+      "amount_ratio": 0.8848204296496787
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.81,
+      "amount_ratio": 0.887726914507298
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.815,
+      "amount_ratio": 0.8830140734927434
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.8200000000000001,
+      "amount_ratio": 0.885810950311676
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.825,
+      "amount_ratio": 0.9007633222108985
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.83,
+      "amount_ratio": 0.8908438639771266
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.835,
+      "amount_ratio": 0.8834305852904867
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.84,
+      "amount_ratio": 0.9010662323070588
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.845,
+      "amount_ratio": 0.8993061357946566
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.85,
+      "amount_ratio": 0.9046532227211416
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.855,
+      "amount_ratio": 0.8975819545465136
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.86,
+      "amount_ratio": 0.8931708145084697
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.865,
+      "amount_ratio": 0.8900824377974103
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.87,
+      "amount_ratio": 0.9096286262353537
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.875,
+      "amount_ratio": 0.9012996683958786
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.88,
+      "amount_ratio": 0.881081773057103
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.885,
+      "amount_ratio": 0.9134690684323205
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.89,
+      "amount_ratio": 0.9358395486728907
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.895,
+      "amount_ratio": 0.9047596131006754
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.9,
+      "amount_ratio": 0.9025596985472025
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.905,
+      "amount_ratio": 0.9091811967524133
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.91,
+      "amount_ratio": 0.9100498110808918
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.915,
+      "amount_ratio": 0.8954033440389724
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.92,
+      "amount_ratio": 0.9017978246405948
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.925,
+      "amount_ratio": 0.8923824991452447
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.9299999999999999,
+      "amount_ratio": 0.9017970304758239
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.935,
+      "amount_ratio": 0.9019754026404512
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.94,
+      "amount_ratio": 0.893809534872816
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.9450000000000001,
+      "amount_ratio": 0.8949223593936873
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.95,
+      "amount_ratio": 0.8982967309571394
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.9550000000000001,
+      "amount_ratio": 0.8880359145842281
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.96,
+      "amount_ratio": 0.8824446361197771
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.965,
+      "amount_ratio": 0.8876608209716306
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.97,
+      "amount_ratio": 0.8916242238686213
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.975,
+      "amount_ratio": 0.8655147518180952
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.98,
+      "amount_ratio": 0.848295056388909
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.985,
+      "amount_ratio": 0.8332877448550856
+    },
+    {
+      "season": "Winter",
+      "region": "South",
+      "quantile": 0.99,
+      "amount_ratio": 0.8041681045346825
+    }
+  ],
+  "figures": [
+    "01_study_area",
+    "02_irene_case",
+    "03_heavy_day_selection",
+    "04_heavy_day_amounts",
+    "05_rainfall_levels",
+    "06_seasonal_patterns",
+    "07_shift_and_duration"
+  ]
+}

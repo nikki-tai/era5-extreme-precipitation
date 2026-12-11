@@ -1,0 +1,923 @@
+{
+  "schema_version": 1,
+  "description": "Only input datasets and map/provenance assets used by the final notebook. Paths are relative to the repository root. Generated results CSVs are outputs, not observational inputs.",
+  "reproducibility_boundary": "All analyses and figures can be regenerated from the bundled inputs without credentials. The original all-basin rainfall download and spatial-averaging pipeline was not supplied, so those upstream caches cannot be claimed as reproduced from raw archives.",
+  "hash_algorithm": "sha256",
+  "files": [
+    {
+      "path": "data/basin_daily.nc",
+      "category": "prepared analysis input",
+      "bytes": 5084034,
+      "sha256": "df2dd47e541bd5fb421bb392b2748b371424de35b120785a26730fefa457f413",
+      "description": "Daily basin precipitation for 105 catchments on a 2001-01-01 to 2020-12-31 calendar.",
+      "sources": [
+        {
+          "product": "Daymet V4 R1 (version stated in cache attributes)",
+          "provider": "ORNL DAAC single-pixel service",
+          "documentation_url": "https://daymet.ornl.gov/web_services",
+          "dataset_doi": "https://doi.org/10.3334/ORNLDAAC/1840"
+        },
+        {
+          "product": "ERA5",
+          "provider": "Microsoft Planetary Computer",
+          "catalog_url": "https://planetarycomputer.microsoft.com/dataset/era5-pds",
+          "dataset_reference": "https://doi.org/10.1002/qj.3803"
+        }
+      ],
+      "variables": {
+        "daymet": "Mean of sampled 1 km cells contributing to each basin, in mm/day. Used by this analysis.",
+        "era5_utc": "Prepared midnight-UTC daily ERA5 totals; retained in the cache.",
+        "era5_daymet_day": "Legacy noon-to-noon UTC ERA5 totals. The name is historical; this is not the physically justified Daymet local day, and the final analysis does not use it."
+      },
+      "coordinates": {
+        "basin": 105,
+        "time": 7305,
+        "other_coordinates": [
+          "lat",
+          "lon",
+          "area",
+          "region"
+        ]
+      },
+      "processing": "Spatial averaging predates the supplied notebook. Daymet was documented as an unweighted mean of contributing native cells; ERA5 used basin/grid overlap weights. Values are stored as compressed float32.",
+      "provenance_status": "Original provider and averaging description are documented; original download requests, raw pixel series, full cell/weight tables, retrieval date, and preparation code are unavailable.",
+      "reexecution": "The current notebook reads this bundled cache and independently reconstructs ERA5 local days from the hourly input. No credentials are needed."
+    },
+    {
+      "path": "data/era5_hourly_basin.nc",
+      "category": "prepared analysis input",
+      "bytes": 6416344,
+      "sha256": "5e529bbce5252cb061b5d4b27e175fcd43a5683ce6bb552c0800cf6fce4af503",
+      "description": "Basin-area-weighted ERA5 hourly depths for 105 catchments.",
+      "sources": [
+        {
+          "product": "ERA5",
+          "provider": "Microsoft Planetary Computer",
+          "catalog_url": "https://planetarycomputer.microsoft.com/dataset/era5-pds",
+          "dataset_reference": "https://doi.org/10.1002/qj.3803"
+        }
+      ],
+      "variable": "era5_hourly",
+      "units": "mm during the hour ending at the UTC timestamp",
+      "shape": {
+        "basin": 105,
+        "time": 176064
+      },
+      "time_start": "2000-12-01T00:00:00Z",
+      "time_end": "2020-12-31T23:00:00Z",
+      "processing": "Original reanalysis amounts documented in meters were converted to millimeters and averaged using basin/grid overlap weights. Cache storage is int16 with scale_factor=0.01 mm and _FillValue=-32767. The notebook reconstructs daily windows from the decoded hour-ending values.",
+      "provenance_status": "Provider and weighting method are documented; original request/item IDs, all-basin weights, raw fields, retrieval date, and preparation code are unavailable.",
+      "reexecution": "Bundled cache is sufficient for all final daily/shift/three-day calculations without authentication."
+    },
+    {
+      "path": "data/basins_east.geojson",
+      "category": "prepared geometry input",
+      "bytes": 388333,
+      "sha256": "c3907cbe7808740cb69798787a360cd30d9dd44445c5841373882901c9235f36",
+      "description": "Boundaries for the 105 selected eastern U.S. CAMELS catchments.",
+      "sources": [
+        {
+          "product": "CAMELS",
+          "dataset_reference": "https://doi.org/10.5194/hess-21-5293-2017",
+          "provider_download_page": "https://ral.ucar.edu/dataset/camels-catchment-attributes-and-meteorology-large-sample-studies-dataset-downloads"
+        }
+      ],
+      "crs": "OGC:CRS84 (longitude, latitude)",
+      "features": 105,
+      "processing": "The supplied project selected catchments east of 100 degrees W and smaller than 2000 km2. Basin IDs are retained; original area/location attributes are embedded in basin_daily.nc.",
+      "provenance_status": "The exact original boundary archive, archive version, filtering/export script, and original attribute table were not supplied. Do not identify this as an untouched downloaded archive."
+    },
+    {
+      "path": "data/basin_standard_time_zones.csv",
+      "category": "derived source metadata",
+      "bytes": 2353,
+      "sha256": "d510035b3dadd6f6c92fd40ce1e10317185980cbecd35441cfb706369aa65dd0",
+      "description": "One USGS outlet standard time zone per basin; 62 EST and 43 CST.",
+      "sources": [
+        {
+          "provider": "USGS NWIS daily-values web service",
+          "service_url": "https://waterservices.usgs.gov/nwis/dv/",
+          "retrieved_date": "2026-12-08",
+          "response_field": "value.timeSeries[].sourceInfo.timeZoneInfo.defaultTimeZone"
+        }
+      ],
+      "processing": "Select the station ID, zoneAbbreviation and zoneOffset from cached USGS responses; era5_start_hour_utc is the negative numeric standard UTC offset. No daylight-saving shift is applied.",
+      "verification": "All 105 packaged rows exactly match the cached source metadata.",
+      "cached_metadata_sha256": "8411d8472011353cf53077a314353d7945296d3be186207f6491b5f01fd83e70",
+      "source_queries": [
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01078000%2C01123000%2C01139000%2C01181000%2C01195100%2C01333000%2C01411300%2C01414500%2C01440000%2C01451800&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "0804850e84bd2f0fc544f79ffaccafc7d5255826357758213b913feea71d8f2e"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01539000%2C01547700%2C01548500%2C01549500%2C01550000%2C01567500%2C01591400%2C01594950%2C01634500%2C02014000&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "8f86316e3dd78d2355ab48eb102aad1d0ae337b6df5d9cb0f5cb2325d11f8777"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=02027000%2C02059500%2C02070000%2C02077200%2C02111180%2C02112120%2C02128000%2C02137727%2C02143000%2C02143040&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "0a7294d7d154a43616f5a1413defa8c80374810621845eae4b8b366769a01bcc"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=02149000%2C02178400%2C02245500%2C02298123%2C02300700%2C02342933%2C02349900%2C02371500%2C02381600%2C02427250&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "65f5db35fff58c6d788c84a9d5f8c17e69741d601c3fd4e72942533e5a6ac5e0"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=02430085%2C02464000%2C02464360%2C02465493%2C03015500%2C03049000%2C03049800%2C03069500%2C03070500%2C03140000&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "822ebac7e04dc71dc8dba7cc0fe420bec85cab58b2faeed2a38bf4ef04bf29ff"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=03170000%2C03238500%2C03281500%2C03285000%2C03291780%2C03346000%2C03460000%2C03574500%2C03604000%2C04015330&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "b79a85378273a344e85eade2e66fc43fdfb19459a44db6d7aeb0cb63c59bb987"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=04027000%2C04043050%2C04045500%2C04057800%2C04059500%2C04115265%2C04122500%2C04127997%2C04196800%2C04216418&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "50e2d6fd1a69651705281092aceee1c4b8223279d09094739d436574fabfe690"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=04221000%2C04224775%2C04233000%2C04256000%2C05495000%2C05501000%2C05507600%2C05525500%2C05593575%2C06601000&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "dbc7778ba8402ae52beb0128e9128a9cfc159a8733e6b6e2582090c47be2183b"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=06853800%2C06878000%2C06879650%2C06885500%2C06892000%2C06910800%2C06917000%2C07057500%2C07142300%2C07145700&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "e2fe9e97f89959163ea72055afc406714744e857d7a0a720b81cfcf1078a9ef2"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=07180500%2C07261000%2C07263295%2C07315200%2C07362587%2C08014500%2C08066300%2C08082700%2C08158700%2C08158810&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "32603ac10ffc740db2e8c24e8cf7dcf0ca0160a5752b08536a7efca672e09730"
+        },
+        {
+          "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=08164600%2C08178880%2C08189500%2C08195000%2C08200000&startDT=2000-12-20&endDT=2021-01-10&parameterCd=00060&statCd=00003&siteStatus=all",
+          "response_sha256": "abd725c6c40e4d36b36342c81712097bf262316b5879215a947d41514f1952c3"
+        }
+      ],
+      "reproducibility": "The service is public and was downloaded without credentials. Exact original URLs are retained above. Current service availability is not required for notebook execution."
+    },
+    {
+      "path": "data/irene_daymet_daily.nc",
+      "category": "retrieved and aggregated event field",
+      "bytes": 4012337,
+      "sha256": "bd8834364a23f836d3cacf963d2cc2d84da7a069c7dc5f4c963acc4c955e0f77",
+      "description": "Native-grid precipitation for the Hurricane Irene illustration.",
+      "source_metadata": {
+        "collection": "NASA/ORNL/DAYMET_V4",
+        "band": "prcp",
+        "units": "mm",
+        "source_url": "https://developers.google.com/earth-engine/datasets/catalog/NASA_ORNL_DAYMET_V4",
+        "queries": "[{\"date_label\": \"2011-08-27\", \"query_start_inclusive\": \"2011-08-27\", \"query_end_exclusive\": \"2011-08-28\", \"source_count\": 1}, {\"date_label\": \"2011-08-28\", \"query_start_inclusive\": \"2011-08-28\", \"query_end_exclusive\": \"2011-08-29\", \"source_count\": 1}]",
+        "day_definition": "Daymet reported daily labels; nominal local midnight to midnight; residual observation-time effects remain",
+        "crs": "PROJCS[\"unnamed\", \n  GEOGCS[\"NAD83\", \n    DATUM[\"WGS_1984\", \n      SPHEROID[\"WGS 84\", 6378137.0, 298.257223563, AUTHORITY[\"EPSG\",\"7030\"]], \n      AUTHORITY[\"EPSG\",\"6326\"]], \n    PRIMEM[\"Greenwich\", 0.0], \n    UNIT[\"degree\", 0.017453292519943295], \n    AXIS[\"Longitude\", EAST], \n    AXIS[\"Latitude\", NORTH]], \n  PROJECTION[\"Lambert_Conformal_Conic_2SP\"], \n  PARAMETER[\"central_meridian\", -100.0], \n  PARAMETER[\"latitude_of_origin\", 42.5], \n  PARAMETER[\"standard_parallel_1\", 60.0], \n  PARAMETER[\"false_easting\", 0.0], \n  PARAMETER[\"false_northing\", 0.0], \n  PARAMETER[\"scale_factor\", 1.0], \n  PARAMETER[\"standard_parallel_2\", 25.0], \n  UNIT[\"m\", 1.0], \n  AXIS[\"x\", EAST], \n  AXIS[\"y\", NORTH]]",
+        "transform": "[1000, 0, -5802750, 0, -1000, 4984500]",
+        "extent_lonlat": "[-78.2, 39.2, -71.2, 44.6]",
+        "downloaded": "2026-12-10",
+        "resampling": "None. Native grid sampled with sampleRectangle; projection retained.",
+        "coordinate_convention": "Affine applied directly to pixelCoordinates centers without an additional half-pixel shift."
+      },
+      "shape": {
+        "time": 2,
+        "y": 712,
+        "x": 700
+      },
+      "processing": "Daymet prcp images retain the reported daily labels for 27 and 28 August 2011. Native grids sampled with Earth Engine sampleRectangle; no spatial interpolation.",
+      "acquisition": "Google Earth Engine; an authenticated Earth Engine account was used for acquisition. No credential is included or needed to read the cached field.",
+      "provenance_status": "Product ID, variable, exact query windows, projection, native affine, retrieval date and units are retained in the NetCDF attributes.",
+      "interpretation": "Daymet reports a nominal local day, but gauge observation-time uncertainty remains."
+    },
+    {
+      "path": "data/irene_era5_local_standard_20110827.nc",
+      "category": "retrieved and aggregated event field",
+      "bytes": 14733,
+      "sha256": "a245ac13af5b3d7707f8bf114a643595b998cebd09daee9f8b462b457561432c",
+      "description": "Native-grid precipitation for the Hurricane Irene illustration.",
+      "source_metadata": {
+        "collection": "ECMWF/ERA5/HOURLY",
+        "band": "total_precipitation",
+        "units": "mm",
+        "date_label": "2011-08-27",
+        "query_start_inclusive": "2011-08-27T06:00",
+        "query_end_exclusive": "2011-08-28T06:00",
+        "source_count": 24,
+        "accumulation_start_inclusive": "2011-08-27T05:00:00Z",
+        "accumulation_end_exclusive": "2011-08-28T05:00:00Z",
+        "timestamp_convention": "Hour-ending; each record is the preceding hour's depth",
+        "daily_convention": "Eastern local standard midnight to midnight (UTC\u221205:00), no daylight saving time",
+        "crs": "EPSG:4326",
+        "transform": "[0.25, 0, -180.125, 0, -0.25, 90.125]",
+        "extent_lonlat": "[-78.2, 39.2, -71.2, 44.6]",
+        "retrieved_utc": "2026-12-10T15:51:01.871640+00:00",
+        "source_url": "https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY",
+        "resampling": "None; native grid sampled with sampleRectangle",
+        "coordinate_convention": "Affine applied to native pixel center coordinates, without an additional half-pixel shift"
+      },
+      "shape": {
+        "y": 22,
+        "x": 29
+      },
+      "processing": "Sum 24 ERA5 hourly depths ending 06 UTC 27 August through 05 UTC 28 August; multiply meters by 1000. Physical interval is 05 UTC 27 August to 05 UTC 28 August 2011. Native grid retained.",
+      "acquisition": "Google Earth Engine; an authenticated Earth Engine account was used for acquisition. No credential is included or needed to read the cached field.",
+      "provenance_status": "Product ID, variable, exact query windows, projection, native affine, retrieval date and units are retained in the NetCDF attributes.",
+      "interpretation": "Tiny negative source roundoff is retained in the input; the plotted values are clipped to zero, not the raw data."
+    },
+    {
+      "path": "data/maps/terrain/eastern_us.npz",
+      "category": "retrieved and resampled display raster",
+      "bytes": 4644331,
+      "sha256": "cf99af04f90c3c8b782557e5b927aa778f65eddfe9c581db22566d7a288f0394",
+      "description": "USGS 3DEP elevation context, not precipitation or an analysis predictor.",
+      "source_metadata": {
+        "source": "USGS National Map 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service",
+        "service_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "service_data_statement": "The USGS 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service is based on multi-resolution USGS DEM sources and provides dynamic functions for visualization. These functions include: Hillshade, Aspect Map, Hillshade Stretched, Multi-directional Hillshade, Slope Map, Elevation Tinted Hillshade, Contour. In addition the OGC Web Map Service (WMS) and Web Coverage Service (WCS) interfaces are enabled. Data available in this map service reflects all 3DEP DEM data published as of November 23, 2026.",
+        "service_credit": "USGS National Map 3D Elevation Program (3DEP). November 24, 2026.",
+        "retrieved_utc": "2026-12-10T15:12:18.522348+00:00",
+        "export_request_parameters": {
+          "f": "json",
+          "bbox": "-11911185.514880272,2273030.926987689,-6679169.447596414,7361866.113051188",
+          "bboxSR": "3857",
+          "imageSR": "3857",
+          "size": "1400,1400",
+          "format": "tiff",
+          "pixelType": "F32",
+          "interpolation": "RSP_BilinearInterpolation",
+          "renderingRule": "{\"rasterFunction\":\"None\"}",
+          "adjustAspectRatio": "false",
+          "noData": "-3.4028234663852886e38",
+          "noDataInterpretation": "esriNoDataMatchAny"
+        },
+        "export_request_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=json&bbox=-11911185.514880272%2C2273030.926987689%2C-6679169.447596414%2C7361866.113051188&bboxSR=3857&imageSR=3857&size=1400%2C1400&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&adjustAspectRatio=false&noData=-3.4028234663852886e38&noDataInterpretation=esriNoDataMatchAny",
+        "export_response": {
+          "href": "https://elevation.nationalmap.gov/arcgis/rest/directories/elevation_output/3DEPElevation_ImageServer/_ags_b762c235_807f_4f4d_842f_52ec81c6889e.tif",
+          "width": 1400,
+          "height": 1400,
+          "extent": {
+            "xmin": -11911185.514880272,
+            "ymin": 2273030.926987689,
+            "xmax": -6679169.447596414,
+            "ymax": 7361866.113051188,
+            "spatialReference": {
+              "wkid": 102100,
+              "latestWkid": 3857
+            }
+          },
+          "scale": 0
+        },
+        "returned_tiff_tags": {
+          "256": 1400,
+          "257": 1400,
+          "258": [
+            32
+          ],
+          "274": null,
+          "339": [
+            3
+          ],
+          "33550": [
+            3737.154333774184,
+            3634.882275759642,
+            0.0
+          ],
+          "33922": [
+            0.0,
+            0.0,
+            0.0,
+            -11911185.514880272,
+            7361866.113051188,
+            0.0
+          ],
+          "34735": [
+            1,
+            1,
+            0,
+            16,
+            1024,
+            0,
+            1,
+            1,
+            1025,
+            0,
+            1,
+            1,
+            1026,
+            34737,
+            36,
+            0,
+            2048,
+            0,
+            1,
+            4326,
+            2049,
+            34737,
+            74,
+            36,
+            2050,
+            0,
+            1,
+            6326,
+            2051,
+            0,
+            1,
+            8901,
+            2054,
+            0,
+            1,
+            9102,
+            2055,
+            34736,
+            1,
+            2,
+            2056,
+            0,
+            1,
+            7030,
+            2057,
+            34736,
+            1,
+            0,
+            2059,
+            34736,
+            1,
+            1,
+            2061,
+            34736,
+            1,
+            3,
+            3072,
+            0,
+            1,
+            3857,
+            3073,
+            34737,
+            443,
+            110,
+            3076,
+            0,
+            1,
+            9001
+          ],
+          "34737": "PCS Name = WGS 84 / Pseudo-Mercator|GCS Name = WGS 84|Datum = WGS_1984|Ellipsoid = WGS 84|Primem = Greenwich||ESRI PE String = PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Mercator_Auxiliary_Sphere\"],PARAMETER[\"False_Easting\",0.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",0.0],PARAMETER[\"Standard_Parallel_1\",0.0],PARAMETER[\"Auxiliary_Sphere_Type\",0.0],UNIT[\"Meter\",1.0]]|",
+          "42113": "-3.40282346638529011e+38"
+        },
+        "crs": "EPSG:3857",
+        "elevation_units": "m",
+        "array_dtype": "float32",
+        "shape_rows_columns": [
+          1400,
+          1400
+        ],
+        "extent_order": "xmin,xmax,ymin,ymax",
+        "extent": [
+          -11911185.514880272,
+          -6679169.447596414,
+          2273030.926987689,
+          7361866.113051188
+        ],
+        "requested_extent_lonlat": [
+          -107,
+          -60,
+          20,
+          55
+        ],
+        "pixel_size_projected_m": [
+          3737.154333774184,
+          3634.882275759642
+        ],
+        "orientation": "Row 0 is north; columns increase east. Use imshow(origin='upper').",
+        "orientation_verified_by": "GeoTIFF ModelPixelScale and ModelTiepoint: first cell corner at xmin,ymax",
+        "resampling": "Server-side bilinear interpolation; raw F32 elevation, renderingRule None",
+        "nodata_handling": "TIFF nodata sentinel, non-finite values and omitted zero-offset/zero-byte-count TIFF tiles replaced by NaN; no land infilling",
+        "sparse_tiff_tile_indices_masked": [
+          64,
+          65,
+          74,
+          75,
+          76,
+          85,
+          86,
+          87,
+          95,
+          96,
+          97,
+          98,
+          102,
+          103,
+          106,
+          107,
+          108,
+          109,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120
+        ],
+        "finite_fraction": 0.7030464285714285,
+        "nodata_count": 582029,
+        "elevation_min_max_m": [
+          -155.64016723632812,
+          3947.871337890625
+        ],
+        "elevation_quantiles_m": [
+          0.0,
+          312.7596740722656,
+          2397.2767578125004
+        ],
+        "tiff_sha256": "d58f4f568cb0fff9bb555026e0ee5511bcbecee572b7915eaa340c15d1a8b614",
+        "npz_sha256": "cf99af04f90c3c8b782557e5b927aa778f65eddfe9c581db22566d7a288f0394"
+      },
+      "processing": "Public ImageServer exportImage: F32 raw elevations, no rendered hillshade, server bilinear resampling, EPSG:3857. Nodata sentinels and omitted sparse TIFF tiles masked as NaN. Compressed NumPy archive preserves elevations and north-up extent.",
+      "acquisition": "Public USGS service, no credentials. Reissue export_request_url rather than depending on temporary export_response.href. The service is updated over time; retained rasters provide exact reproducibility."
+    },
+    {
+      "path": "data/maps/terrain/mill_brook.npz",
+      "category": "retrieved and resampled display raster",
+      "bytes": 3497639,
+      "sha256": "065a0a5f2dda9b802e87c0832a63d46ed9496fd771f7b9a7a1fc4b5d552e6738",
+      "description": "USGS 3DEP elevation context, not precipitation or an analysis predictor.",
+      "source_metadata": {
+        "source": "USGS National Map 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service",
+        "service_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "service_data_statement": "The USGS 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service is based on multi-resolution USGS DEM sources and provides dynamic functions for visualization. These functions include: Hillshade, Aspect Map, Hillshade Stretched, Multi-directional Hillshade, Slope Map, Elevation Tinted Hillshade, Contour. In addition the OGC Web Map Service (WMS) and Web Coverage Service (WCS) interfaces are enabled. Data available in this map service reflects all 3DEP DEM data published as of November 23, 2026.",
+        "service_credit": "USGS National Map 3D Elevation Program (3DEP). November 24, 2026.",
+        "retrieved_utc": "2026-12-10T15:10:30.396126+00:00",
+        "export_request_parameters": {
+          "f": "json",
+          "bbox": "-8339499.652778090,5137042.270165927,-8274934.348117990,5184976.881566254",
+          "bboxSR": "3857",
+          "imageSR": "3857",
+          "size": "1200,850",
+          "format": "tiff",
+          "pixelType": "F32",
+          "interpolation": "RSP_BilinearInterpolation",
+          "renderingRule": "{\"rasterFunction\":\"None\"}",
+          "adjustAspectRatio": "false",
+          "noData": "-3.4028234663852886e38",
+          "noDataInterpretation": "esriNoDataMatchAny"
+        },
+        "export_request_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=json&bbox=-8339499.652778090%2C5137042.270165927%2C-8274934.348117990%2C5184976.881566254&bboxSR=3857&imageSR=3857&size=1200%2C850&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&adjustAspectRatio=false&noData=-3.4028234663852886e38&noDataInterpretation=esriNoDataMatchAny",
+        "export_response": {
+          "href": "https://elevation.nationalmap.gov/arcgis/rest/directories/elevation_output/3DEPElevation_ImageServer/_ags_1d4db5e2_1a39_409b_bb88_d8c0c3f4f71a.tif",
+          "width": 1200,
+          "height": 850,
+          "extent": {
+            "xmin": -8339499.65277809,
+            "ymin": 5137042.270165927,
+            "xmax": -8274934.34811799,
+            "ymax": 5184976.881566254,
+            "spatialReference": {
+              "wkid": 102100,
+              "latestWkid": 3857
+            }
+          },
+          "scale": 0
+        },
+        "returned_tiff_tags": {
+          "256": 1200,
+          "257": 850,
+          "258": [
+            32
+          ],
+          "274": null,
+          "339": [
+            3
+          ],
+          "33550": [
+            53.804420550082966,
+            56.3936604709737,
+            0.0
+          ],
+          "33922": [
+            0.0,
+            0.0,
+            0.0,
+            -8339499.65277809,
+            5184976.881566254,
+            0.0
+          ],
+          "34735": [
+            1,
+            1,
+            0,
+            16,
+            1024,
+            0,
+            1,
+            1,
+            1025,
+            0,
+            1,
+            1,
+            1026,
+            34737,
+            36,
+            0,
+            2048,
+            0,
+            1,
+            4326,
+            2049,
+            34737,
+            74,
+            36,
+            2050,
+            0,
+            1,
+            6326,
+            2051,
+            0,
+            1,
+            8901,
+            2054,
+            0,
+            1,
+            9102,
+            2055,
+            34736,
+            1,
+            2,
+            2056,
+            0,
+            1,
+            7030,
+            2057,
+            34736,
+            1,
+            0,
+            2059,
+            34736,
+            1,
+            1,
+            2061,
+            34736,
+            1,
+            3,
+            3072,
+            0,
+            1,
+            3857,
+            3073,
+            34737,
+            443,
+            110,
+            3076,
+            0,
+            1,
+            9001
+          ],
+          "34737": "PCS Name = WGS 84 / Pseudo-Mercator|GCS Name = WGS 84|Datum = WGS_1984|Ellipsoid = WGS 84|Primem = Greenwich||ESRI PE String = PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Mercator_Auxiliary_Sphere\"],PARAMETER[\"False_Easting\",0.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",0.0],PARAMETER[\"Standard_Parallel_1\",0.0],PARAMETER[\"Auxiliary_Sphere_Type\",0.0],UNIT[\"Meter\",1.0]]|",
+          "42113": "-3.40282346638529011e+38"
+        },
+        "crs": "EPSG:3857",
+        "elevation_units": "m",
+        "array_dtype": "float32",
+        "shape_rows_columns": [
+          850,
+          1200
+        ],
+        "extent_order": "xmin,xmax,ymin,ymax",
+        "extent": [
+          -8339499.65277809,
+          -8274934.34811799,
+          5137042.270165927,
+          5184976.881566254
+        ],
+        "requested_extent_lonlat": [
+          -74.915,
+          -74.335,
+          41.84,
+          42.16
+        ],
+        "pixel_size_projected_m": [
+          53.804420550082966,
+          56.3936604709737
+        ],
+        "orientation": "Row 0 is north; columns increase east. Use imshow(origin='upper').",
+        "orientation_verified_by": "GeoTIFF ModelPixelScale and ModelTiepoint: first cell corner at xmin,ymax",
+        "resampling": "Server-side bilinear interpolation; raw F32 elevation, renderingRule None",
+        "nodata_handling": "TIFF nodata sentinel, non-finite values and omitted zero-offset/zero-byte-count TIFF tiles replaced by NaN; no land infilling",
+        "sparse_tiff_tile_indices_masked": [],
+        "finite_fraction": 1.0,
+        "nodata_count": 0,
+        "elevation_min_max_m": [
+          254.302001953125,
+          1273.5042724609375
+        ],
+        "elevation_quantiles_m": [
+          323.1712927246094,
+          630.9755859375,
+          1033.4845080566406
+        ],
+        "tiff_sha256": "f4b49f10ccc5acdd8b2799af7837d41db2998d141cbbdb3ee2123000709b7ff1",
+        "npz_sha256": "065a0a5f2dda9b802e87c0832a63d46ed9496fd771f7b9a7a1fc4b5d552e6738"
+      },
+      "processing": "Public ImageServer exportImage: F32 raw elevations, no rendered hillshade, server bilinear resampling, EPSG:3857. Nodata sentinels and omitted sparse TIFF tiles masked as NaN. Compressed NumPy archive preserves elevations and north-up extent.",
+      "acquisition": "Public USGS service, no credentials. Reissue export_request_url rather than depending on temporary export_response.href. The service is updated over time; retained rasters provide exact reproducibility."
+    },
+    {
+      "path": "data/maps/terrain/provenance.json",
+      "category": "derived provenance metadata",
+      "bytes": 12640,
+      "sha256": "60d0b39dba0906a8569127e798e6d74ddfb6ce0ac0ae96e4932db8d56994d4e6",
+      "description": "Full public USGS export requests, returned raster metadata, nodata rules and checksums for both elevation grids."
+    },
+    {
+      "path": "data/maps/daymet/mill_brook_grid_cells.csv",
+      "category": "derived display geometry",
+      "bytes": 3533,
+      "sha256": "abdc236bfaf2feb953c04410e4822e661fc8a556486cef66e29e9c6bf88c2d40",
+      "description": "The original 63 sampled Daymet cell centers for Mill Brook, plus native x_m/y_m coordinates.",
+      "processing": "Original lat/lon sampling coordinates were projected to the recorded native Daymet Lambert grid and snapped to exact centers (maximum difference below 3e-9 m). Each displayed footprint is a 1 km square.",
+      "source_metadata": {
+        "purpose": "Locations of the 63 native Daymet grid cells used for the Mill Brook basin average; these are not weather stations.",
+        "crs_wkt": "PROJCS[\"unnamed\", \n  GEOGCS[\"NAD83\", \n    DATUM[\"WGS_1984\", \n      SPHEROID[\"WGS 84\", 6378137.0, 298.257223563, AUTHORITY[\"EPSG\",\"7030\"]], \n      AUTHORITY[\"EPSG\",\"6326\"]], \n    PRIMEM[\"Greenwich\", 0.0], \n    UNIT[\"degree\", 0.017453292519943295], \n    AXIS[\"Longitude\", EAST], \n    AXIS[\"Latitude\", NORTH]], \n  PROJECTION[\"Lambert_Conformal_Conic_2SP\"], \n  PARAMETER[\"central_meridian\", -100.0], \n  PARAMETER[\"latitude_of_origin\", 42.5], \n  PARAMETER[\"standard_parallel_1\", 60.0], \n  PARAMETER[\"false_easting\", 0.0], \n  PARAMETER[\"false_northing\", 0.0], \n  PARAMETER[\"scale_factor\", 1.0], \n  PARAMETER[\"standard_parallel_2\", 25.0], \n  UNIT[\"m\", 1.0], \n  AXIS[\"x\", EAST], \n  AXIS[\"y\", NORTH]]",
+        "cell_size_m": 1000,
+        "center_snap_max_error_m": 2.939486876130104e-09,
+        "grid_source": {
+          "collection": "NASA/ORNL/DAYMET_V4",
+          "source_url": "https://developers.google.com/earth-engine/datasets/catalog/NASA_ORNL_DAYMET_V4",
+          "transform": "[1000, 0, -5802750, 0, -1000, 4984500]",
+          "downloaded": "2026-12-09",
+          "resampling": "None. Native grid sampled with sampleRectangle; projection retained.",
+          "coordinate_convention": "Affine applied directly to pixelCoordinates centers, without an additional half-pixel shift."
+        },
+        "original_center_file_sha256": "9df3052b65489fd93f3a9f893778192697907efffd8d3c2b1dcf382fc86abe8b",
+        "grid_file": "mill_brook_grid_cells.csv",
+        "grid_file_sha256": "abdc236bfaf2feb953c04410e4822e661fc8a556486cef66e29e9c6bf88c2d40",
+        "centers_inside_current_basin_polygon": 62,
+        "selection": "Preserves the 63 sampled cells in the original project input. All footprints intersect the catchment; 62 centers are inside the current polygon. Full pixel footprints are displayed, including portions extending beyond the basin edge."
+      },
+      "provenance_status": "Original 63-cell list is supplied and retained. Its initial selection script was not recovered. All cell footprints intersect the basin; 62 centers are inside the current planar polygon. These locations are grid cells, not stations."
+    },
+    {
+      "path": "data/maps/daymet/provenance.json",
+      "category": "derived provenance metadata",
+      "bytes": 1987,
+      "sha256": "f03df5d9fcf19c370900b57e30d52ffd9ae583958b8ab44b79f011e3c0ee0fa2",
+      "description": "Daymet native projection, original center checksum, derived CSV checksum and geometry checks."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_0_boundary_lines_land.cpg",
+      "category": "downloaded cartographic boundary",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+      "description": "Natural Earth 1:50m ne_50m_admin_0_boundary_lines_land; .cpg component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_0_boundary_lines_land.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_0_boundary_lines_land.dbf",
+      "category": "downloaded cartographic boundary",
+      "bytes": 622162,
+      "sha256": "3b817d0866bc0e90032831ad0630125bf1fa3dcc7040bedc379605b9e7d59543",
+      "description": "Natural Earth 1:50m ne_50m_admin_0_boundary_lines_land; .dbf component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_0_boundary_lines_land.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_0_boundary_lines_land.prj",
+      "category": "downloaded cartographic boundary",
+      "bytes": 147,
+      "sha256": "3259f0e55290a82b1350646f604e8a7ee1e2136c0320a40fad838ab40819fff8",
+      "description": "Natural Earth 1:50m ne_50m_admin_0_boundary_lines_land; .prj component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_0_boundary_lines_land.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_0_boundary_lines_land.shp",
+      "category": "downloaded cartographic boundary",
+      "bytes": 339696,
+      "sha256": "16950c1695e39b2721f0c19ecd3b4be6a13565c6c8cbe61b2b834694984a9c40",
+      "description": "Natural Earth 1:50m ne_50m_admin_0_boundary_lines_land; .shp component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_0_boundary_lines_land.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_0_boundary_lines_land.shx",
+      "category": "downloaded cartographic boundary",
+      "bytes": 3220,
+      "sha256": "8d1bf4bd9bf7f1bb3c9d0167d56f1b748f04c4ceab5663688990aecd61955cd0",
+      "description": "Natural Earth 1:50m ne_50m_admin_0_boundary_lines_land; .shx component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_0_boundary_lines_land.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_1_states_provinces_lakes.cpg",
+      "category": "downloaded cartographic boundary",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+      "description": "Natural Earth 1:50m ne_50m_admin_1_states_provinces_lakes; .cpg component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_1_states_provinces_lakes.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_1_states_provinces_lakes.dbf",
+      "category": "downloaded cartographic boundary",
+      "bytes": 682458,
+      "sha256": "1e0fc3231509e2506f26d622dbbadc0f36d0ccbf97862941ac9e98cb9c604223",
+      "description": "Natural Earth 1:50m ne_50m_admin_1_states_provinces_lakes; .dbf component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_1_states_provinces_lakes.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_1_states_provinces_lakes.prj",
+      "category": "downloaded cartographic boundary",
+      "bytes": 143,
+      "sha256": "98aaf3d1c0ecadf1a424a4536de261c3daf4e373697cb86c40c43b989daf52eb",
+      "description": "Natural Earth 1:50m ne_50m_admin_1_states_provinces_lakes; .prj component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_1_states_provinces_lakes.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_1_states_provinces_lakes.shp",
+      "category": "downloaded cartographic boundary",
+      "bytes": 1135964,
+      "sha256": "3a0db12f682e55b8dfe130f67c43f75773d02e75baedc063e64a738cae3286cb",
+      "description": "Natural Earth 1:50m ne_50m_admin_1_states_provinces_lakes; .shp component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_1_states_provinces_lakes.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/cultural/ne_50m_admin_1_states_provinces_lakes.shx",
+      "category": "downloaded cartographic boundary",
+      "bytes": 2452,
+      "sha256": "35c9ab50fc8da22e1b113bf88d876c64bf26c728365a8f44873af0b925c5047d",
+      "description": "Natural Earth 1:50m ne_50m_admin_1_states_provinces_lakes; .shx component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_1_states_provinces_lakes.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/physical/ne_50m_coastline.cpg",
+      "category": "downloaded cartographic boundary",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+      "description": "Natural Earth 1:50m ne_50m_coastline; .cpg component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_coastline.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/physical/ne_50m_coastline.dbf",
+      "category": "downloaded cartographic boundary",
+      "bytes": 70101,
+      "sha256": "f100fa5a99786c63ec9eb2cd430e389bc6235b8e26d2712d33f9bfd6cb6aadfc",
+      "description": "Natural Earth 1:50m ne_50m_coastline; .dbf component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_coastline.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/physical/ne_50m_coastline.prj",
+      "category": "downloaded cartographic boundary",
+      "bytes": 143,
+      "sha256": "98aaf3d1c0ecadf1a424a4536de261c3daf4e373697cb86c40c43b989daf52eb",
+      "description": "Natural Earth 1:50m ne_50m_coastline; .prj component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_coastline.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/physical/ne_50m_coastline.shp",
+      "category": "downloaded cartographic boundary",
+      "bytes": 1046728,
+      "sha256": "797d675af9613f80b51ab6049fa32e589974d7a97c6497ca56772965f179ed26",
+      "description": "Natural Earth 1:50m ne_50m_coastline; .shp component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_coastline.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    },
+    {
+      "path": "data/maps/shapefiles/natural_earth/physical/ne_50m_coastline.shx",
+      "category": "downloaded cartographic boundary",
+      "bytes": 11524,
+      "sha256": "0ff1792f2d16b58246d074215edd9d12fa280880ecaad61a91b9382fee854065",
+      "description": "Natural Earth 1:50m ne_50m_coastline; .shx component.",
+      "sources": [
+        {
+          "provider": "Natural Earth",
+          "documentation_url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+          "standard_download_url": "https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_coastline.zip"
+        }
+      ],
+      "processing": "Copied from the existing Cartopy Natural Earth cache without geometric changes.",
+      "provenance_status": "Cached source version and original download date were not recorded; filenames, scale and checksums are retained.",
+      "acquisition": "Public download without credentials; bundled for offline execution."
+    }
+  ],
+  "excluded_legacy_inputs": [
+    "data/bootstrap_ci.csv",
+    "data/example_daymet_cells.csv",
+    "data/irene_era5_daily.nc (UTC midnight field)",
+    "IMERG caches",
+    "USGS discharge series",
+    "independent-validation pilot files",
+    "earlier analysis result tables"
+  ],
+  "outputs": "The notebook regenerates its analysis CSV tables and figures. Output files must not be described as separately downloaded source datasets."
+}
