@@ -1,0 +1,308 @@
+{
+  "scope": "Recovered original spatial preparation and cached full-record aggregation, plus limited live downloads. Not a new download of the entire 20-year record.",
+  "geometry": {
+    "status": "passed",
+    "script": {
+      "name": "build_geometry.py",
+      "sha256": "ed7d1d65310fafabebce91a8352143db8d0345b71321d7d2c74025336fe47499"
+    },
+    "scope": "Offline reconstruction of the fixed 105-basin study catalog using original unsimplified polygons; no downloads and no analysis changes.",
+    "basins": 105,
+    "source_sha256": {
+      "setup_geometry.py": "cd0382595ae223e42297c732a377ed1685e53f9bc3ba19d9229a1ed663cdbccc",
+      "prepare_story_data.py": "6e7872b207c55265144cec654386f84585ee8185c3a67458913894f4ab2b3219",
+      "basins.geojson": "7164f3fb93cced76eff664613ef46ef8b8517265fd3030a2e510f08db176f94f",
+      "daymet_points.csv": "bdd73f8f2863135776748d94e8886853337b2cb9a5acfcf283f00d23d383bcc1",
+      "coarse_weights.csv": "7a0079051c0df844aa2f94d8535bbf7fd1512145b3f75b4376427be759ac51a3",
+      "full_record/eastern_basins.csv": "5d2204d54fbc79c4144ef48510dd36e35d0e9c59f6bc1f4c4d5dbb2080c42c8b"
+    },
+    "packaged_input_sha256": {
+      "basins.csv": "5d2204d54fbc79c4144ef48510dd36e35d0e9c59f6bc1f4c4d5dbb2080c42c8b",
+      "basins_original.geojson": "8c694751c6a112b82711d1736640dc1febd037e0e46a7ae54dfea239d66bf8e1",
+      "daymet_cells.csv": "ac4281aece22a0198b3f6a26b57e568bb0721024597182a4bca7ed58ac0c40b4",
+      "era5_weights.csv": "9f95b1dab9a41c35ef68807333d7dc60b7464d679562a05482b4fc1cbc204bcc"
+    },
+    "tables": {
+      "daymet_cells.csv": {
+        "rows": 48840,
+        "columns": [
+          "basin",
+          "ix",
+          "iy",
+          "x",
+          "y",
+          "lat",
+          "lon"
+        ],
+        "original_source": "daymet_points.csv",
+        "exact_values_and_row_order_against_original": true,
+        "exact_values_and_row_order_against_packaged": true,
+        "maximum_absolute_difference_against_original_by_column": {
+          "basin": 0.0,
+          "ix": 0.0,
+          "iy": 0.0,
+          "x": 0.0,
+          "y": 0.0,
+          "lat": 0.0,
+          "lon": 0.0
+        },
+        "maximum_absolute_difference_against_packaged_by_column": {
+          "basin": 0.0,
+          "ix": 0.0,
+          "iy": 0.0,
+          "x": 0.0,
+          "y": 0.0,
+          "lat": 0.0,
+          "lon": 0.0
+        },
+        "regenerated_sha256": "3ae402c237d178bb5c511a2f3cbe3b0f7b3b34ce3fbf6305a33f0d88d5f874f3"
+      },
+      "era5_weights.csv": {
+        "rows": 437,
+        "columns": [
+          "basin",
+          "product",
+          "lat",
+          "lon",
+          "weight"
+        ],
+        "original_source": "coarse_weights.csv",
+        "exact_values_and_row_order_against_original": true,
+        "exact_values_and_row_order_against_packaged": true,
+        "maximum_absolute_difference_against_original_by_column": {
+          "basin": 0.0,
+          "lat": 0.0,
+          "lon": 0.0,
+          "weight": 0.0
+        },
+        "maximum_absolute_difference_against_packaged_by_column": {
+          "basin": 0.0,
+          "lat": 0.0,
+          "lon": 0.0,
+          "weight": 0.0
+        },
+        "regenerated_sha256": "2215ee8e6938cc6e60611004caee077b52e3d9fae9c28d89ddd7938728a375f3"
+      }
+    },
+    "display_boundaries": {
+      "features": 105,
+      "coordinate_exact_matches_by_basin": 105,
+      "simplification_tolerance_degrees": 0.002,
+      "preserve_topology": true,
+      "feature_order": "sorted basin ID; compared by basin ID because original API completion order differs",
+      "raw_geojson_bytes_expected_to_match": false
+    },
+    "mill_brook": {
+      "basin": 1414500,
+      "daymet_cells": 63,
+      "era5_cells": 2,
+      "examples": {
+        "example_daymet_cells.csv": {
+          "rows": 63,
+          "subset_equals_full": true,
+          "maximum_absolute_difference_against_original_story_csv": 7.105427357601002e-15
+        },
+        "example_era5_cells.csv": {
+          "rows": 2,
+          "subset_equals_full": true,
+          "maximum_absolute_difference_against_original_story_csv": 0.0
+        }
+      }
+    },
+    "cli_guards": {
+      "input_directory_rejected": {
+        "exit_code": 2
+      },
+      "unknown_basin_rejected": {
+        "exit_code": 2
+      },
+      "subset_supported": true
+    },
+    "notes": [
+      "Tables are compared after CSV parsing; original table values and row order are preserved exactly.",
+      "The 7.1e-15 degree difference in the separately exported example Daymet CSV is floating-point CSV reserialization; full native-center table values are exact.",
+      "Daymet centers and ERA5 intersections use unsimplified USGS NLDI polygons. Simplification affects only displayed outlines.",
+      "Original area-weight normalization is preserved, including floating-point sums slightly different from one."
+    ]
+  },
+  "original_daymet_aggregation": {
+    "basins": 105,
+    "calendar_days": 7305,
+    "finite_basin_days": 766500,
+    "missing_basin_days": 525,
+    "exact_values_and_missing_mask": true,
+    "maximum_absolute_difference_mm": 0.0,
+    "original_accumulator_sha256": {
+      "daymet_sum.f64": "ef92c8640bdc8157e2022a32c22f72864a70e9f028f2dc919c27812efcb08fcd",
+      "daymet_cnt.u16": "1380bf67f9bb9b35dc48df8de0c1b00108d2aa814c1dd5a517c07a64c7372f50",
+      "daymet_done.u8": "b8d5c6744e563c418a3778f3310008ff29566af131756406aa345f3452220ac5"
+    }
+  },
+  "daily_file_rebuild": {
+    "start": "2001-01-01",
+    "end": "2020-12-31",
+    "basins": 105,
+    "inputs": {
+      "daymet": {
+        "filename": "basin_daily.nc",
+        "sha256": "0f73c7c1313feee4bb7a466eced5c9cb38c9ec8626cf50504f66eaa2226f875f"
+      },
+      "hourly": {
+        "filename": "era5_hourly_basin.nc",
+        "sha256": "e31c4e8979fefac8aa15e82be1c81b6f73350532fe75470488a307c11b2e8970"
+      },
+      "basin_table": {
+        "filename": "basins.csv",
+        "sha256": "5d2204d54fbc79c4144ef48510dd36e35d0e9c59f6bc1f4c4d5dbb2080c42c8b"
+      }
+    },
+    "daily_windows": "UTC and legacy noon totals; the analysis notebook independently constructs fixed local-standard days.",
+    "comparison": {
+      "daymet": {
+        "exact_values_and_missing_mask": true,
+        "maximum_absolute_difference_mm": 0.0
+      },
+      "era5_utc": {
+        "exact_values_and_missing_mask": true,
+        "maximum_absolute_difference_mm": 0.0
+      },
+      "era5_daymet_day": {
+        "exact_values_and_missing_mask": true,
+        "maximum_absolute_difference_mm": 0.0
+      }
+    }
+  },
+  "live_daymet": {
+    "basin": 1414500,
+    "date": "2011-08-27",
+    "native_cells": 63,
+    "basin_mean_mm": 126.29158782958984,
+    "comparison": {
+      "reference_sha256": "df2dd47e541bd5fb421bb392b2748b371424de35b120785a26730fefa457f413",
+      "same_missing": true,
+      "maximum_absolute_difference_mm": 0.0,
+      "tolerance_mm": 0.0,
+      "passed": true
+    },
+    "version_in_all_response_headers": "Daymet Version 4 R1; DOI 10.3334/ORNLDAAC/2129"
+  },
+  "live_era5": {
+    "compared_hours": 744,
+    "basins": 105,
+    "compared_values": 78120,
+    "exact_values": 78120,
+    "different_values": 0,
+    "maximum_absolute_difference_mm": 0.0,
+    "decoded_dataset_identical": true,
+    "output_scale_factor": 0.01,
+    "source_script": "prepare_data/download_era5.py",
+    "script_sha256": "b46abb6fedfb7ade91006077d33c761b8e438ecd2b20351e076b3cb3274ad2e4",
+    "published_input_sha256": "5e529bbce5252cb061b5d4b27e175fcd43a5683ce6bb552c0800cf6fce4af503",
+    "month": "2011-08",
+    "stac_item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/era5-pds/items/era5-pds-2011-08-fc"
+  },
+  "notebook": {
+    "code_cells": 27,
+    "error_outputs": 0,
+    "elapsed_seconds": 36.44,
+    "figures": [
+      "01_study_area.png",
+      "02_irene_case.png",
+      "03_heavy_day_selection.png",
+      "04_heavy_day_amounts.png",
+      "05_rainfall_levels.png",
+      "06_seasonal_patterns.png",
+      "07_shift_and_duration.png"
+    ],
+    "result_tables": [
+      "basin_standard_time_zones.csv",
+      "rainfall_level_curves.csv",
+      "rainfall_level_groups.csv",
+      "top20_basin_comparisons.csv",
+      "top20_date_proximity.csv",
+      "top20_nearest_dates.csv",
+      "top20_regions.csv",
+      "top20_summary.csv",
+      "top20_year_bootstrap.csv"
+    ],
+    "starting_state": "Only notebook and data directory; no existing figures or results."
+  },
+  "analysis_results": "All 9 CSV result files are byte-for-byte unchanged after the provenance and Figure 1 corrections.",
+  "live_era5_one_basin": {
+    "basin": 1414500,
+    "compared_hours": 744,
+    "decoded_dataset_identical": true,
+    "maximum_absolute_difference_mm": 0.0,
+    "output_scale_factor": 0.01,
+    "source_script_sha256": "1396c4add2ab767bf3f1006b86303255a1643485517fe25040d115ae1661b50f",
+    "versions": {
+      "xarray": "2026.12.0",
+      "zarr": "3.4.2",
+      "fsspec": "2026.9.0",
+      "aiohttp": "3.14.5",
+      "planetary-computer": "1.0.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "netCDF4": "1.7.5.1.post1"
+    }
+  },
+  "preparation_environment": {
+    "python": "3.13",
+    "zarr": "3.4.2",
+    "note": "One-basin live ERA5 download and cached resume passed in the same isolated environment used to run the notebook."
+  },
+  "live_example_daily_rebuild": {
+    "start": "2011-08-27",
+    "end": "2011-08-27",
+    "basins": 1,
+    "inputs": {
+      "daymet": {
+        "filename": "daymet_basin_daily.nc",
+        "sha256": "1b17d2996ce2c243c2a84e97e2c3b8212223a929623758c1b843c91f5ca8e3c5"
+      },
+      "hourly": {
+        "filename": "era5_hourly_basin.nc",
+        "sha256": "9bee6132efcce31fd621d5c4f248d63e40807bf1eff878b12b3abdd7e86c3e65"
+      },
+      "basin_table": {
+        "filename": "basins.csv",
+        "sha256": "5d2204d54fbc79c4144ef48510dd36e35d0e9c59f6bc1f4c4d5dbb2080c42c8b"
+      }
+    },
+    "daily_windows": "UTC and legacy noon totals; the analysis notebook independently constructs fixed local-standard days.",
+    "comparison": {
+      "daymet": {
+        "exact_values_and_missing_mask": true,
+        "maximum_absolute_difference_mm": 0.0
+      },
+      "era5_utc": {
+        "exact_values_and_missing_mask": true,
+        "maximum_absolute_difference_mm": 0.0
+      },
+      "era5_daymet_day": {
+        "exact_values_and_missing_mask": true,
+        "maximum_absolute_difference_mm": 0.0
+      }
+    }
+  },
+  "live_era5_default_inputs": {
+    "command": "python prepare_data/download_era5.py --basin 1414500 --start-month 2011-08 --end-month 2011-08 --output-dir <fresh-cache>",
+    "used_default_packaged_inputs": true,
+    "basin": 1414500,
+    "compared_hours": 744,
+    "decoded_dataset_identical": true,
+    "maximum_absolute_difference_mm": 0.0,
+    "output_scale_factor": 0.01,
+    "source_script_sha256": "1396c4add2ab767bf3f1006b86303255a1643485517fe25040d115ae1661b50f",
+    "weights_sha256": "9f95b1dab9a41c35ef68807333d7dc60b7464d679562a05482b4fc1cbc204bcc",
+    "basins_sha256": "5d2204d54fbc79c4144ef48510dd36e35d0e9c59f6bc1f4c4d5dbb2080c42c8b",
+    "resume_verified": true,
+    "resume_months_downloaded": 0
+  },
+  "published_preparation_script_sha256": {
+    "build_geometry.py": "ed7d1d65310fafabebce91a8352143db8d0345b71321d7d2c74025336fe47499",
+    "build_inputs.py": "6d6812c6a41fbcd517d32301a0830914dd145e21c4946890e96cf948e6db0100",
+    "download_daymet.py": "adbc7e31e9b45a4afe9d90011c5394a1a30a8ececcdcac72070734bfa3a4c1df",
+    "download_era5.py": "1396c4add2ab767bf3f1006b86303255a1643485517fe25040d115ae1661b50f"
+  }
+}

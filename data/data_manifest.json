@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "description": "Only input datasets and map/provenance assets used by the final notebook. Paths are relative to the repository root. Generated results CSVs are outputs, not observational inputs.",
-  "reproducibility_boundary": "All analyses and figures can be regenerated from the bundled inputs without credentials. The original all-basin rainfall download and spatial-averaging pipeline was not supplied, so those upstream caches cannot be claimed as reproduced from raw archives.",
+  "description": "Notebook inputs, recovered upstream preparation tables, and map/provenance assets. Paths are relative to the repository root. Generated result CSVs are outputs, not observational inputs.",
+  "reproducibility_boundary": "All analyses and figures can be regenerated from bundled inputs without credentials. Recovered original polygons, cell memberships, weights, and portable public-service downloaders expose the upstream preparation for the fixed 105-site catalog. Full-record Daymet reconstruction from original sums/counts is exact; a live 63-cell, one-day ORNL check is also exact. A live ERA5 August 2011 check also reproduced all 78,120 hourly values across 105 basins exactly. The complete 2001\u20132020 network download has not been repeated, and historical raw pixel responses and individual retrieval timestamps were not retained.",
   "hash_algorithm": "sha256",
   "files": [
     {
@@ -12,10 +12,11 @@
       "description": "Daily basin precipitation for 105 catchments on a 2001-01-01 to 2020-12-31 calendar.",
       "sources": [
         {
-          "product": "Daymet V4 R1 (version stated in cache attributes)",
+          "product": "Daymet V4 R1 (original cache attributes and live ORNL response headers)",
           "provider": "ORNL DAAC single-pixel service",
           "documentation_url": "https://daymet.ornl.gov/web_services",
-          "dataset_doi": "https://doi.org/10.3334/ORNLDAAC/1840"
+          "dataset_doi": "https://doi.org/10.3334/ORNLDAAC/2129",
+          "service_url": "https://daymet.ornl.gov/single-pixel/api/data"
         },
         {
           "product": "ERA5",
@@ -25,7 +26,7 @@
         }
       ],
       "variables": {
-        "daymet": "Mean of sampled 1 km cells contributing to each basin, in mm/day. Used by this analysis.",
+        "daymet": "Equal-weight mean of the recovered selected 1 km cells, in mm/day; count >= max(1,floor(0.9*selected cells)). Used by this analysis.",
         "era5_utc": "Prepared midnight-UTC daily ERA5 totals; retained in the cache.",
         "era5_daymet_day": "Legacy noon-to-noon UTC ERA5 totals. The name is historical; this is not the physically justified Daymet local day, and the final analysis does not use it."
       },
@@ -39,9 +40,23 @@
           "region"
         ]
       },
-      "processing": "Spatial averaging predates the supplied notebook. Daymet was documented as an unweighted mean of contributing native cells; ERA5 used basin/grid overlap weights. Values are stored as compressed float32.",
-      "provenance_status": "Original provider and averaging description are documented; original download requests, raw pixel series, full cell/weight tables, retrieval date, and preparation code are unavailable.",
-      "reexecution": "The current notebook reads this bundled cache and independently reconstructs ERA5 local days from the hourly input. No credentials are needed."
+      "processing": "Recovered Daymet pixel values were parsed as float32, accumulated as float64 sums with uint16 valid-cell counts, and averaged where the original coverage threshold was met. All available dates have full selected-cell coverage. Year/yday maps to Gregorian Jan 1 + yday\u22121; leap-year December 31 is absent. Daily fields are stored as compressed float32. ERA5 daily fields were generated from the original hourly basin means.",
+      "provenance_status": "Original acquisition/preparation scripts, 105-site catalog, polygons, 48,840 Daymet cell memberships and 437 ERA5 overlap weights were recovered. The historical raw pixel responses and their individual retrieval timestamps were not retained. Portable preparation code and exact input tables are included.",
+      "reexecution": "prepare_data/download_daymet.py and download_era5.py retrieve public source data using the recovered sampling tables; prepare_data/build_inputs.py assembles the daily fields. The notebook reads bundled inputs and independently reconstructs local-standard ERA5 days from the hourly file.",
+      "verification": {
+        "full_record_daymet": "Original sum/count means, cast to float32, equal all submitted Daymet values and NaNs exactly; 48,840/48,840 downloads complete, with zero shared-cell drops and full cell coverage on every available date.",
+        "live_daymet": {
+          "retrieved_date": "2026-12-14",
+          "basin": "01414500",
+          "date": "2011-08-27",
+          "cells": 63,
+          "mean_mm": 126.29158782958984,
+          "maximum_absolute_difference_mm": 0.0,
+          "response_product": "Daymet V4 R1",
+          "dataset_doi": "https://doi.org/10.3334/ORNLDAAC/2129"
+        },
+        "scope": "The live check covers one basin and one day; it is not a complete historical redownload."
+      }
     },
     {
       "path": "data/era5_hourly_basin.nc",
@@ -65,27 +80,136 @@
       },
       "time_start": "2000-12-01T00:00:00Z",
       "time_end": "2020-12-31T23:00:00Z",
-      "processing": "Original reanalysis amounts documented in meters were converted to millimeters and averaged using basin/grid overlap weights. Cache storage is int16 with scale_factor=0.01 mm and _FillValue=-32767. The notebook reconstructs daily windows from the decoded hour-ending values.",
-      "provenance_status": "Provider and weighting method are documented; original request/item IDs, all-basin weights, raw fields, retrieval date, and preparation code are unavailable.",
-      "reexecution": "Bundled cache is sufficient for all final daily/shift/three-day calculations without authentication."
+      "processing": "Recovered source code converts ERA5 hourly amounts from meters to millimeters and applies the 437 original basin/grid overlap weights. Intersections are formed in longitude/latitude and their areas measured in EPSG:5070. Cache storage is int16 with scale_factor=0.01 mm and _FillValue=-32767. The notebook reconstructs daily windows from decoded hour-ending values.",
+      "provenance_status": "Original download and weighting code, monthly collection/asset request construction, full basin polygons and all 437 weights were recovered. Historical raw ERA5 fields and individual retrieval timestamps are not bundled. The portable downloader records new requests and provenance.",
+      "reexecution": "prepare_data/download_era5.py rebuilds hourly basin means from public Planetary Computer data using data/preparation/era5_weights.csv. Bundled input remains sufficient for notebook calculations without network access."
     },
     {
       "path": "data/basins_east.geojson",
       "category": "prepared geometry input",
       "bytes": 388333,
       "sha256": "c3907cbe7808740cb69798787a360cd30d9dd44445c5841373882901c9235f36",
-      "description": "Boundaries for the 105 selected eastern U.S. CAMELS catchments.",
+      "description": "Simplified USGS NLDI display polygons for the 105 selected CAMELS study sites.",
       "sources": [
         {
-          "product": "CAMELS",
-          "dataset_reference": "https://doi.org/10.5194/hess-21-5293-2017",
-          "provider_download_page": "https://ral.ucar.edu/dataset/camels-catchment-attributes-and-meteorology-large-sample-studies-dataset-downloads"
+          "provider": "USGS Network Linked Data Index (NLDI)",
+          "service_url": "https://api.water.usgs.gov/nldi",
+          "request_template": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-{eight_digit_site_id}/basin"
+        },
+        {
+          "product": "CAMELS study-site catalog",
+          "dataset_reference": "https://doi.org/10.5194/hess-21-5293-2017"
         }
       ],
       "crs": "OGC:CRS84 (longitude, latitude)",
       "features": 105,
-      "processing": "The supplied project selected catchments east of 100 degrees W and smaller than 2000 km2. Basin IDs are retained; original area/location attributes are embedded in basin_daily.nc.",
-      "provenance_status": "The exact original boundary archive, archive version, filtering/export script, and original attribute table were not supplied. Do not identify this as an untouched downloaded archive."
+      "processing": "Original NLDI polygons were restricted to the fixed 105-site study catalog and simplified by 0.002 degrees in longitude/latitude with preserve_topology=True. This display derivative is separate from the unsimplified polygons used for rainfall extraction.",
+      "provenance_status": "Recovered prepare_story_data.py documents this export; the original 105 unsimplified NLDI polygons are included in data/preparation/basins_original.geojson. This is not a downloaded CAMELS boundary archive."
+    },
+    {
+      "path": "data/preparation/basins.csv",
+      "category": "recovered study catalog",
+      "description": "Fixed 105-site catalog with basin ID, area, outlet latitude and outlet longitude.",
+      "rows": 105,
+      "columns": [
+        "basin",
+        "area",
+        "lat",
+        "lon"
+      ],
+      "sources": [
+        {
+          "product": "CAMELS study-site catalog",
+          "dataset_reference": "https://doi.org/10.5194/hess-21-5293-2017",
+          "provider_download_page": "https://ral.ucar.edu/dataset/camels-catchment-attributes-and-meteorology-large-sample-studies-dataset-downloads"
+        }
+      ],
+      "processing": "Preserved from the original full_record/eastern_basins.csv. These are the original selected sites, east of 100 degrees W and smaller than 2,000 km\u00b2; the preparation scripts do not reselect sites from current service metadata.",
+      "provenance_status": "Recovered original project catalog; matches the basin order and attributes used by the rainfall inputs.",
+      "bytes": 3257,
+      "sha256": "5d2204d54fbc79c4144ef48510dd36e35d0e9c59f6bc1f4c4d5dbb2080c42c8b"
+    },
+    {
+      "path": "data/preparation/basins_original.geojson",
+      "category": "recovered extraction geometry",
+      "description": "The 105 original unsimplified USGS NLDI basin polygons used for cell selection and overlap weights.",
+      "features": 105,
+      "crs": "OGC:CRS84 (longitude, latitude)",
+      "sources": [
+        {
+          "provider": "USGS Network Linked Data Index (NLDI)",
+          "service_url": "https://api.water.usgs.gov/nldi",
+          "request_template": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-{eight_digit_site_id}/basin"
+        }
+      ],
+      "processing": "Selected the fixed study-site IDs from the recovered original NLDI response geometry, retaining coordinates without simplification.",
+      "provenance_status": "Original polygon coordinates recovered. Individual historical API response timestamps were not retained. Current NLDI responses may change.",
+      "bytes": 622189,
+      "sha256": "8c694751c6a112b82711d1736640dc1febd037e0e46a7ae54dfea239d66bf8e1"
+    },
+    {
+      "path": "data/preparation/daymet_cells.csv",
+      "category": "recovered sampling table",
+      "description": "48,840 original Daymet 1 km cell memberships for 105 basins.",
+      "rows": 48840,
+      "columns": [
+        "basin",
+        "ix",
+        "iy",
+        "x",
+        "y",
+        "lat",
+        "lon"
+      ],
+      "sources": [
+        {
+          "product": "Daymet V4 R1",
+          "provider": "ORNL DAAC single-pixel service",
+          "service_url": "https://daymet.ornl.gov/single-pixel/api/data",
+          "documentation_url": "https://daymet.ornl.gov/web_services",
+          "dataset_doi": "https://doi.org/10.3334/ORNLDAAC/2129"
+        },
+        {
+          "provider": "USGS Network Linked Data Index (NLDI)",
+          "service_url": "https://api.water.usgs.gov/nldi",
+          "request_template": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-{eight_digit_site_id}/basin"
+        }
+      ],
+      "processing": "Original center selection uses polygon.covers(Point) in WGS84 Lambert conformal coordinates, with lat_1=25, lat_2=60, lat_0=42.5, lon_0=-100; lattice X0=-4560250, Y0=4984000, DX=1000, DY=-1000 meters. Each selected cell has equal weight. Request latitude and longitude are formatted to five decimals.",
+      "verification": "48,840 memberships and 48,840 unique (ix, iy) cells; no cross-basin duplicates were dropped. All original completion flags are set.",
+      "reexecution": "prepare_data/build_geometry.py reconstructs the geometry tables; download_daymet.py uses this preserved table.",
+      "bytes": 3685139,
+      "sha256": "ac4281aece22a0198b3f6a26b57e568bb0721024597182a4bca7ed58ac0c40b4"
+    },
+    {
+      "path": "data/preparation/era5_weights.csv",
+      "category": "recovered overlap weights",
+      "description": "437 original basin/ERA5-grid-cell overlap weights for 105 basins.",
+      "rows": 437,
+      "columns": [
+        "basin",
+        "product",
+        "lat",
+        "lon",
+        "weight"
+      ],
+      "sources": [
+        {
+          "product": "ERA5",
+          "provider": "Microsoft Planetary Computer",
+          "catalog_url": "https://planetarycomputer.microsoft.com/dataset/era5-pds",
+          "dataset_reference": "https://doi.org/10.1002/qj.3803"
+        },
+        {
+          "provider": "USGS Network Linked Data Index (NLDI)",
+          "service_url": "https://api.water.usgs.gov/nldi",
+          "request_template": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-{eight_digit_site_id}/basin"
+        }
+      ],
+      "processing": "ERA5 centers lie on the 0.25\u00b0 lattice. Intersect each cell footprint with the original basin polygon in longitude/latitude, project each intersection and basin to EPSG:5070, and divide intersection area by basin area.",
+      "reexecution": "prepare_data/build_geometry.py reconstructs the weights; download_era5.py uses this preserved table.",
+      "bytes": 20030,
+      "sha256": "9f95b1dab9a41c35ef68807333d7dc60b7464d679562a05482b4fc1cbc204bcc"
     },
     {
       "path": "data/basin_standard_time_zones.csv",
@@ -642,16 +766,17 @@
         "original_center_file_sha256": "9df3052b65489fd93f3a9f893778192697907efffd8d3c2b1dcf382fc86abe8b",
         "grid_file": "mill_brook_grid_cells.csv",
         "grid_file_sha256": "abdc236bfaf2feb953c04410e4822e661fc8a556486cef66e29e9c6bf88c2d40",
-        "centers_inside_current_basin_polygon": 62,
-        "selection": "Preserves the 63 sampled cells in the original project input. All footprints intersect the catchment; 62 centers are inside the current polygon. Full pixel footprints are displayed, including portions extending beyond the basin edge."
+        "selection": "Preserves the 63 sampled cells selected with the original NLDI basin polygon. All 63 centers are inside that polygon; 62 are inside the simplified display polygon. All cell footprints intersect the basin. Full footprints are displayed, including portions extending beyond the basin edge.",
+        "centers_inside_simplified_display_polygon": 62,
+        "centers_inside_original_nldi_polygon": 63
       },
-      "provenance_status": "Original 63-cell list is supplied and retained. Its initial selection script was not recovered. All cell footprints intersect the basin; 62 centers are inside the current planar polygon. These locations are grid cells, not stations."
+      "provenance_status": "Original 63-cell list and its selection code were recovered. Selection used the original NLDI polygon; all displayed footprints intersect the simplified basin polygon, and 62 centers are inside that simplified polygon. These locations are grid cells, not stations."
     },
     {
       "path": "data/maps/daymet/provenance.json",
       "category": "derived provenance metadata",
-      "bytes": 1987,
-      "sha256": "f03df5d9fcf19c370900b57e30d52ffd9ae583958b8ab44b79f011e3c0ee0fa2",
+      "bytes": 2092,
+      "sha256": "438625669635b3d89fa192e962d7883eca65fb23308632f61d80c12f16e059fd",
       "description": "Daymet native projection, original center checksum, derived CSV checksum and geometry checks."
     },
     {

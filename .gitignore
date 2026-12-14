@@ -9,3 +9,5 @@ build_presentation.py
 .jupyter/
 .cache/
 *.log
+data/raw/
+data/rebuilt/

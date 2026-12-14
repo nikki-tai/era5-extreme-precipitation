@@ -14,6 +14,7 @@
   "original_center_file_sha256": "9df3052b65489fd93f3a9f893778192697907efffd8d3c2b1dcf382fc86abe8b",
   "grid_file": "mill_brook_grid_cells.csv",
   "grid_file_sha256": "abdc236bfaf2feb953c04410e4822e661fc8a556486cef66e29e9c6bf88c2d40",
-  "centers_inside_current_basin_polygon": 62,
-  "selection": "Preserves the 63 sampled cells in the original project input. All footprints intersect the catchment; 62 centers are inside the current polygon. Full pixel footprints are displayed, including portions extending beyond the basin edge."
+  "selection": "Preserves the 63 sampled cells selected with the original NLDI basin polygon. All 63 centers are inside that polygon; 62 are inside the simplified display polygon. All cell footprints intersect the basin. Full footprints are displayed, including portions extending beyond the basin edge.",
+  "centers_inside_simplified_display_polygon": 62,
+  "centers_inside_original_nldi_polygon": 63
 }
