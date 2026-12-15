@@ -1,7 +1,5 @@
 # Heavy rainfall in eastern U.S. basins
 
-Nikki Tai — Research Computing in Earth Sciences
-
 [![Open in Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/nikki-tai/era5-extreme-precipitation/main?labpath=final_project.ipynb)
 
 ## Question
